@@ -1,0 +1,720 @@
+{
+  "module": "github.com/lautaromei/testigo-usage",
+  "packages": [
+    {
+      "pkgPath": "github.com/lautaromei/testigo-usage/internal/auctions/auctiontest",
+      "sut": "github.com/lautaromei/testigo-usage/internal/auctions/auctiontest",
+      "whiteBox": true,
+      "tests": [
+        {
+          "name": "TestAuctionRepositoryDouble_CreateDoesNotAliasReservePriceCents",
+          "file": "internal/auctions/auctiontest/auction_test.go",
+          "line": 46,
+          "setupLOC": 1,
+          "caps": [],
+          "sutCalls": [
+            {
+              "line": 48,
+              "func": "NewAuctionRepository"
+            },
+            {
+              "line": 53,
+              "func": "Create"
+            },
+            {
+              "line": 59,
+              "func": "Get"
+            }
+          ],
+          "asserts": [
+            {
+              "line": 54,
+              "origin": "sut-return"
+            },
+            {
+              "line": 60,
+              "origin": "sut-return"
+            },
+            {
+              "line": 62,
+              "origin": "literal"
+            },
+            {
+              "line": 64,
+              "origin": "sut-return"
+            }
+          ],
+          "doubles": [
+            {
+              "pkg": "github.com/lautaromei/testigo-usage/internal/auctions/auctiontest",
+              "type": "AuctionRepositoryDouble",
+              "spy": false
+            }
+          ]
+        },
+        {
+          "name": "TestAuctionRepositoryDouble_GetReturnsIndependentCopyOfPointerFields",
+          "file": "internal/auctions/auctiontest/auction_test.go",
+          "line": 12,
+          "setupLOC": 2,
+          "caps": [],
+          "sutCalls": [
+            {
+              "line": 15,
+              "func": "NewAuctionRepository"
+            },
+            {
+              "line": 15,
+              "func": "WithReserve"
+            },
+            {
+              "line": 17,
+              "func": "Get"
+            },
+            {
+              "line": 23,
+              "func": "Get"
+            }
+          ],
+          "asserts": [
+            {
+              "line": 18,
+              "origin": "sut-return"
+            },
+            {
+              "line": 19,
+              "origin": "sut-return"
+            },
+            {
+              "line": 24,
+              "origin": "sut-return"
+            },
+            {
+              "line": 25,
+              "origin": "sut-return"
+            },
+            {
+              "line": 26,
+              "origin": "sut-return"
+            }
+          ],
+          "doubles": [
+            {
+              "pkg": "github.com/lautaromei/testigo-usage/internal/auctions/auctiontest",
+              "type": "AuctionRepositoryDouble",
+              "spy": false
+            }
+          ]
+        },
+        {
+          "name": "TestWithWindow_UpdatesStatusForFutureWindow",
+          "file": "internal/auctions/auctiontest/auction_test.go",
+          "line": 29,
+          "setupLOC": 3,
+          "caps": [],
+          "sutCalls": [
+            {
+              "line": 33,
+              "func": "WithWindow"
+            }
+          ],
+          "asserts": [
+            {
+              "line": 36,
+              "origin": "literal"
+            },
+            {
+              "line": 39,
+              "origin": "literal"
+            },
+            {
+              "line": 42,
+              "origin": "literal"
+            }
+          ],
+          "doubles": []
+        }
+      ]
+    },
+    {
+      "pkgPath": "github.com/lautaromei/testigo-usage/internal/auctions_test",
+      "sut": "github.com/lautaromei/testigo-usage/internal/auctions",
+      "whiteBox": false,
+      "tests": [
+        {
+          "name": "TestNewAuction",
+          "file": "internal/auctions/model_test.go",
+          "line": 15,
+          "setupLOC": 3,
+          "caps": [],
+          "sutCalls": [
+            {
+              "line": 19,
+              "func": "NewAuction"
+            }
+          ],
+          "asserts": [
+            {
+              "line": 27,
+              "origin": "sut-return"
+            },
+            {
+              "line": 28,
+              "origin": "sut-return"
+            },
+            {
+              "line": 29,
+              "origin": "sut-return"
+            },
+            {
+              "line": 30,
+              "origin": "sut-return"
+            },
+            {
+              "line": 31,
+              "origin": "sut-return"
+            }
+          ],
+          "doubles": []
+        },
+        {
+          "name": "TestNewAuction_RejectsInvalidWindow",
+          "file": "internal/auctions/model_test.go",
+          "line": 34,
+          "setupLOC": 2,
+          "caps": [],
+          "sutCalls": [
+            {
+              "line": 37,
+              "func": "NewAuction"
+            }
+          ],
+          "asserts": [
+            {
+              "line": 44,
+              "origin": "sut-return"
+            },
+            {
+              "line": 45,
+              "origin": "sut-return"
+            }
+          ],
+          "doubles": []
+        },
+        {
+          "name": "TestNewBid",
+          "file": "internal/auctions/model_test.go",
+          "line": 48,
+          "setupLOC": 9,
+          "caps": [],
+          "sutCalls": [
+            {
+              "line": 58,
+              "func": "NewBid"
+            }
+          ],
+          "asserts": [
+            {
+              "line": 60,
+              "origin": "sut-return"
+            },
+            {
+              "line": 61,
+              "origin": "sut-return"
+            },
+            {
+              "line": 62,
+              "origin": "sut-return"
+            },
+            {
+              "line": 63,
+              "origin": "sut-return"
+            },
+            {
+              "line": 64,
+              "origin": "sut-return"
+            },
+            {
+              "line": 65,
+              "origin": "sut-return"
+            },
+            {
+              "line": 66,
+              "origin": "sut-return"
+            }
+          ],
+          "doubles": []
+        },
+        {
+          "name": "TestNewBid_RejectsInactiveAuction",
+          "file": "internal/auctions/model_test.go",
+          "line": 69,
+          "setupLOC": 8,
+          "caps": [],
+          "sutCalls": [
+            {
+              "line": 78,
+              "func": "NewBid"
+            }
+          ],
+          "asserts": [
+            {
+              "line": 80,
+              "origin": "sut-return"
+            },
+            {
+              "line": 81,
+              "origin": "sut-return"
+            }
+          ],
+          "doubles": []
+        },
+        {
+          "name": "TestService_Close/closes unsold when the highest bid is below reserve",
+          "file": "internal/auctions/service_test.go",
+          "line": 247,
+          "setupLOC": 12,
+          "caps": [],
+          "sutCalls": [
+            {
+              "line": 245,
+              "func": "NewService"
+            },
+            {
+              "line": 248,
+              "func": "Close"
+            }
+          ],
+          "asserts": [
+            {
+              "line": 250,
+              "origin": "sut-return"
+            },
+            {
+              "line": 251,
+              "origin": "sut-return"
+            },
+            {
+              "line": 252,
+              "origin": "sut-return"
+            },
+            {
+              "line": 253,
+              "origin": "sut-return"
+            }
+          ],
+          "doubles": [
+            {
+              "pkg": "github.com/lautaromei/testigo-usage/internal/app/apptest",
+              "type": "FixedClock",
+              "spy": false
+            },
+            {
+              "pkg": "github.com/lautaromei/testigo-usage/internal/auctions/auctiontest",
+              "type": "AuctionRepositoryDouble",
+              "spy": false
+            },
+            {
+              "pkg": "github.com/lautaromei/testigo-usage/internal/auctions/auctiontest",
+              "type": "BidRepositoryDouble",
+              "spy": false
+            },
+            {
+              "pkg": "github.com/lautaromei/testigo-usage/internal/auctions/auctiontest",
+              "type": "NotifierSpy",
+              "spy": false
+            },
+            {
+              "pkg": "github.com/lautaromei/testigo-usage/internal/products/producttest",
+              "type": "RepositoryDouble",
+              "spy": false
+            },
+            {
+              "pkg": "github.com/lautaromei/testigo-usage/internal/users/usertest",
+              "type": "RepositoryDouble",
+              "spy": false
+            }
+          ]
+        },
+        {
+          "name": "TestService_Create/does not allow overlapping auctions for the same product",
+          "file": "internal/auctions/service_test.go",
+          "line": 220,
+          "setupLOC": 10,
+          "caps": [],
+          "sutCalls": [
+            {
+              "line": 212,
+              "func": "NewService"
+            },
+            {
+              "line": 221,
+              "func": "Create"
+            }
+          ],
+          "asserts": [
+            {
+              "line": 223,
+              "origin": "sut-return"
+            },
+            {
+              "line": 224,
+              "origin": "sut-return"
+            },
+            {
+              "line": 225,
+              "origin": "double-state"
+            }
+          ],
+          "doubles": [
+            {
+              "pkg": "github.com/lautaromei/testigo-usage/internal/app/apptest",
+              "type": "FixedClock",
+              "spy": false
+            },
+            {
+              "pkg": "github.com/lautaromei/testigo-usage/internal/auctions/auctiontest",
+              "type": "AuctionRepositoryDouble",
+              "spy": false
+            },
+            {
+              "pkg": "github.com/lautaromei/testigo-usage/internal/auctions/auctiontest",
+              "type": "BidRepositoryDouble",
+              "spy": false
+            },
+            {
+              "pkg": "github.com/lautaromei/testigo-usage/internal/auctions/auctiontest",
+              "type": "NotifierSpy",
+              "spy": false
+            },
+            {
+              "pkg": "github.com/lautaromei/testigo-usage/internal/products/producttest",
+              "type": "RepositoryDouble",
+              "spy": false
+            },
+            {
+              "pkg": "github.com/lautaromei/testigo-usage/internal/users/usertest",
+              "type": "RepositoryDouble",
+              "spy": false
+            }
+          ]
+        },
+        {
+          "name": "TestService_PlaceBid_AcceptsFirstBid/accepts the first valid bid",
+          "file": "internal/auctions/service_test.go",
+          "line": 87,
+          "setupLOC": 6,
+          "caps": [],
+          "sutCalls": [
+            {
+              "line": 85,
+              "func": "NewService"
+            },
+            {
+              "line": 88,
+              "func": "PlaceBid"
+            }
+          ],
+          "asserts": [
+            {
+              "line": 90,
+              "origin": "sut-return"
+            },
+            {
+              "line": 91,
+              "origin": "sut-return"
+            },
+            {
+              "line": 92,
+              "origin": "double-state"
+            }
+          ],
+          "doubles": [
+            {
+              "pkg": "github.com/lautaromei/testigo-usage/internal/app/apptest",
+              "type": "FixedClock",
+              "spy": false
+            },
+            {
+              "pkg": "github.com/lautaromei/testigo-usage/internal/auctions/auctiontest",
+              "type": "AuctionRepositoryDouble",
+              "spy": false
+            },
+            {
+              "pkg": "github.com/lautaromei/testigo-usage/internal/auctions/auctiontest",
+              "type": "BidRepositoryDouble",
+              "spy": false
+            },
+            {
+              "pkg": "github.com/lautaromei/testigo-usage/internal/auctions/auctiontest",
+              "type": "NotifierSpy",
+              "spy": false
+            },
+            {
+              "pkg": "github.com/lautaromei/testigo-usage/internal/products/producttest",
+              "type": "RepositoryDouble",
+              "spy": false
+            },
+            {
+              "pkg": "github.com/lautaromei/testigo-usage/internal/users/usertest",
+              "type": "RepositoryDouble",
+              "spy": false
+            }
+          ]
+        },
+        {
+          "name": "TestService_PlaceBid_Idempotent/returns the existing bid without side effects",
+          "file": "internal/auctions/service_test.go",
+          "line": 142,
+          "setupLOC": 6,
+          "caps": [],
+          "sutCalls": [
+            {
+              "line": 140,
+              "func": "NewService"
+            },
+            {
+              "line": 143,
+              "func": "PlaceBid"
+            }
+          ],
+          "asserts": [
+            {
+              "line": 145,
+              "origin": "sut-return"
+            },
+            {
+              "line": 146,
+              "origin": "sut-return"
+            },
+            {
+              "line": 147,
+              "origin": "double-state"
+            }
+          ],
+          "doubles": [
+            {
+              "pkg": "github.com/lautaromei/testigo-usage/internal/app/apptest",
+              "type": "FixedClock",
+              "spy": false
+            },
+            {
+              "pkg": "github.com/lautaromei/testigo-usage/internal/auctions/auctiontest",
+              "type": "AuctionRepositoryDouble",
+              "spy": false
+            },
+            {
+              "pkg": "github.com/lautaromei/testigo-usage/internal/auctions/auctiontest",
+              "type": "BidRepositoryDouble",
+              "spy": false
+            },
+            {
+              "pkg": "github.com/lautaromei/testigo-usage/internal/auctions/auctiontest",
+              "type": "NotifierSpy",
+              "spy": false
+            },
+            {
+              "pkg": "github.com/lautaromei/testigo-usage/internal/products/producttest",
+              "type": "RepositoryDouble",
+              "spy": false
+            },
+            {
+              "pkg": "github.com/lautaromei/testigo-usage/internal/users/usertest",
+              "type": "RepositoryDouble",
+              "spy": false
+            }
+          ]
+        },
+        {
+          "name": "TestService_PlaceBid_NotifierError/returns the notifier error after persisting the bid",
+          "file": "internal/auctions/service_test.go",
+          "line": 184,
+          "setupLOC": 6,
+          "caps": [],
+          "sutCalls": [
+            {
+              "line": 182,
+              "func": "NewService"
+            },
+            {
+              "line": 185,
+              "func": "PlaceBid"
+            }
+          ],
+          "asserts": [
+            {
+              "line": 187,
+              "origin": "error-string"
+            },
+            {
+              "line": 188,
+              "origin": "sut-return"
+            },
+            {
+              "line": 189,
+              "origin": "double-state"
+            }
+          ],
+          "doubles": [
+            {
+              "pkg": "github.com/lautaromei/testigo-usage/internal/app/apptest",
+              "type": "FixedClock",
+              "spy": false
+            },
+            {
+              "pkg": "github.com/lautaromei/testigo-usage/internal/auctions/auctiontest",
+              "type": "AuctionRepositoryDouble",
+              "spy": false
+            },
+            {
+              "pkg": "github.com/lautaromei/testigo-usage/internal/auctions/auctiontest",
+              "type": "BidRepositoryDouble",
+              "spy": false
+            },
+            {
+              "pkg": "github.com/lautaromei/testigo-usage/internal/auctions/auctiontest",
+              "type": "NotifierSpy",
+              "spy": false
+            },
+            {
+              "pkg": "github.com/lautaromei/testigo-usage/internal/products/producttest",
+              "type": "RepositoryDouble",
+              "spy": false
+            },
+            {
+              "pkg": "github.com/lautaromei/testigo-usage/internal/users/usertest",
+              "type": "RepositoryDouble",
+              "spy": false
+            }
+          ]
+        },
+        {
+          "name": "TestService_PlaceBid_NotifiesOutbid/notifies the previous highest bidder when outbid",
+          "file": "internal/auctions/service_test.go",
+          "line": 114,
+          "setupLOC": 6,
+          "caps": [],
+          "sutCalls": [
+            {
+              "line": 112,
+              "func": "NewService"
+            },
+            {
+              "line": 115,
+              "func": "PlaceBid"
+            }
+          ],
+          "asserts": [
+            {
+              "line": 117,
+              "origin": "sut-return"
+            },
+            {
+              "line": 118,
+              "origin": "sut-return"
+            },
+            {
+              "line": 119,
+              "origin": "double-state"
+            }
+          ],
+          "doubles": [
+            {
+              "pkg": "github.com/lautaromei/testigo-usage/internal/app/apptest",
+              "type": "FixedClock",
+              "spy": false
+            },
+            {
+              "pkg": "github.com/lautaromei/testigo-usage/internal/auctions/auctiontest",
+              "type": "AuctionRepositoryDouble",
+              "spy": false
+            },
+            {
+              "pkg": "github.com/lautaromei/testigo-usage/internal/auctions/auctiontest",
+              "type": "BidRepositoryDouble",
+              "spy": false
+            },
+            {
+              "pkg": "github.com/lautaromei/testigo-usage/internal/auctions/auctiontest",
+              "type": "NotifierSpy",
+              "spy": false
+            },
+            {
+              "pkg": "github.com/lautaromei/testigo-usage/internal/products/producttest",
+              "type": "RepositoryDouble",
+              "spy": false
+            },
+            {
+              "pkg": "github.com/lautaromei/testigo-usage/internal/users/usertest",
+              "type": "RepositoryDouble",
+              "spy": false
+            }
+          ]
+        },
+        {
+          "name": "TestService_PlaceBid_RejectsSeller/rejects bids from the product seller",
+          "file": "internal/auctions/service_test.go",
+          "line": 161,
+          "setupLOC": 6,
+          "caps": [],
+          "sutCalls": [
+            {
+              "line": 159,
+              "func": "NewService"
+            },
+            {
+              "line": 162,
+              "func": "PlaceBid"
+            }
+          ],
+          "asserts": [
+            {
+              "line": 164,
+              "origin": "sut-return"
+            },
+            {
+              "line": 165,
+              "origin": "sut-return"
+            },
+            {
+              "line": 166,
+              "origin": "double-state"
+            }
+          ],
+          "doubles": [
+            {
+              "pkg": "github.com/lautaromei/testigo-usage/internal/app/apptest",
+              "type": "FixedClock",
+              "spy": false
+            },
+            {
+              "pkg": "github.com/lautaromei/testigo-usage/internal/auctions/auctiontest",
+              "type": "AuctionRepositoryDouble",
+              "spy": false
+            },
+            {
+              "pkg": "github.com/lautaromei/testigo-usage/internal/auctions/auctiontest",
+              "type": "BidRepositoryDouble",
+              "spy": false
+            },
+            {
+              "pkg": "github.com/lautaromei/testigo-usage/internal/auctions/auctiontest",
+              "type": "NotifierSpy",
+              "spy": false
+            },
+            {
+              "pkg": "github.com/lautaromei/testigo-usage/internal/products/producttest",
+              "type": "RepositoryDouble",
+              "spy": false
+            },
+            {
+              "pkg": "github.com/lautaromei/testigo-usage/internal/users/usertest",
+              "type": "RepositoryDouble",
+              "spy": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
