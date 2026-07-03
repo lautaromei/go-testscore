@@ -5,6 +5,29 @@ con las reglas de `scoring-rules.md`. Escrito para ejecutarse en orden estricto,
 sesión de trabajo. **No saltar pasos ni fusionarlos.** Cada paso termina con criterios de
 aceptación verificables; si no se cumplen, no avanzar.
 
+## Estado de implementación
+
+La v1 quedó completada el 3 de julio de 2026. Cada paso conserva su commit independiente:
+
+| Paso | Estado | Commit |
+|---:|---|---|
+| 0 | completado | `4336935` |
+| 1 | completado | `1d576df` |
+| 2 | completado | `ada009d` |
+| 3 | completado | `eb498ab` |
+| 4 | completado | `e16b4a4` |
+| 5 | completado | `69c0a00` |
+| 6 | completado | `f3c9d29` |
+| 7 | completado | `90d17fd` |
+| 8 | completado | `268eec2` |
+| 9 | completado | `393d138` |
+| 10 | completado | `94149b9` |
+| 11 | completado | `b5205bc` |
+
+Validación final: `go build ./...`, `go vet ./...`, `go test ./...`, `go test -race ./...`
+y comparación byte a byte de dos ejecuciones de `testscore -json ./...`. El modo `-diff`
+continúa fuera de v1, tal como se especifica en el paso 11.
+
 ## Reglas globales (aplican a TODO paso)
 
 1. **Determinismo obligatorio**:
@@ -337,8 +360,8 @@ ver exit 1 con F1 y fingerprint nuevo.
 
 ## Orden de lectura previa obligatoria para quien implemente
 
-1. `docs/scoring-rules.md` (qué se detecta y por qué)
-2. `docs/deterministic-engine.md` (cómo, sin hardcode)
+1. `scoring-rules.md` (qué se detecta y por qué)
+2. `deterministic-engine.md` (cómo, sin hardcode)
 3. Doc del framework: https://pkg.go.dev/golang.org/x/tools/go/analysis (secciones Analyzer,
    Pass, Facts) y https://pkg.go.dev/golang.org/x/tools/go/analysis/analysistest
 4. Código de referencia de Facts transitivos: analyzer `printf` en
