@@ -232,7 +232,7 @@ func (tc *tmContext) buildOne(fd *ast.FuncDecl, name string, linePos token.Pos, 
 				// test source to render a failure message) is assertion
 				// infrastructure, not a capability the test exercises. Skip it,
 				// the same way capability skips the stdlib testing package.
-				asserts = append(asserts, model.Assert{Line: tc.line(x.Pos()), Origin: tc.assertOrigin(x, assigns)})
+				asserts = append(asserts, model.Assert{Line: tc.line(x.Pos()), Origin: tc.assertOrigin(x, assigns), Pos: x.Pos()})
 			} else {
 				caps |= tc.callCaps(x)
 			}
@@ -248,6 +248,7 @@ func (tc *tmContext) buildOne(fd *ast.FuncDecl, name string, linePos token.Pos, 
 
 	tf := model.TestFunc{
 		Name:     name,
+		Pos:      linePos,
 		File:     tc.pass.Fset.Position(linePos).Filename,
 		Line:     tc.line(linePos),
 		Caps:     nonNilStrings(caps.Names()),

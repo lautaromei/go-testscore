@@ -1,5 +1,7 @@
 package model
 
+import "go/token"
+
 // TestModel is the deterministic intermediate representation of a module's tests.
 // It is the frontier between the static engine and any later (AI) stage: every
 // field is derived from go/ast + go/types, never from source text, and the whole
@@ -30,6 +32,10 @@ type TestFunc struct {
 	SUTCalls []SUTCall   `json:"sutCalls"` // sorted by Line, then Func
 	Asserts  []Assert    `json:"asserts"`  // sorted by Line, then Origin
 	Doubles  []DoubleUse `json:"doubles"`  // distinct double types, sorted by Pkg, Type
+
+	// Pos is the token position of the test or subtest, used by detectors to
+	// report diagnostics. It is process-local and never serialized.
+	Pos token.Pos `json:"-"`
 }
 
 // SUTCall records a call whose callee belongs to the system under test.
@@ -44,6 +50,10 @@ type SUTCall struct {
 type Assert struct {
 	Line   int    `json:"line"`
 	Origin string `json:"origin"`
+
+	// Pos is the token position of the assertion call, used by detectors to
+	// report diagnostics. It is process-local and never serialized.
+	Pos token.Pos `json:"-"`
 }
 
 // DoubleUse records that a test wires in a test double of the given type. Spy is
