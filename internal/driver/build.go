@@ -63,7 +63,32 @@ func assemble(corpus *load.Corpus, res *Results) *model.TestModel {
 		pkgs = append(pkgs, *pm)
 	}
 	sort.Slice(pkgs, func(i, j int) bool { return pkgs[i].PkgPath < pkgs[j].PkgPath })
-	return &model.TestModel{Module: module, Packages: pkgs}
+	return &model.TestModel{Module: module, Packages: pkgs, Matrix: computeMatrix(pkgs)}
+}
+
+// computeMatrix tallies every test into its size x scope cell.
+func computeMatrix(pkgs []model.PkgModel) model.Matrix {
+	var m model.Matrix
+	for _, pm := range pkgs {
+		for _, t := range pm.Tests {
+			row := &m.Small
+			switch t.Size {
+			case model.SizeMedium:
+				row = &m.Medium
+			case model.SizeLarge:
+				row = &m.Large
+			}
+			switch t.Scope {
+			case model.ScopeMedium:
+				row.Medium++
+			case model.ScopeBroad:
+				row.Broad++
+			default:
+				row.Narrow++
+			}
+		}
+	}
+	return m
 }
 
 // assertionPackages returns the set of packages whose assertsink result is

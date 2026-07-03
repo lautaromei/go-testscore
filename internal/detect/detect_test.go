@@ -23,3 +23,15 @@ func TestL4(t *testing.T) {
 func TestC1(t *testing.T) {
 	analysistest.Run(t, analysistest.TestData(), detect.C1, "c1")
 }
+
+func TestP2(t *testing.T) {
+	analysistest.Run(t, analysistest.TestData(), detect.P2, "p2")
+}
+
+func TestP3(t *testing.T) {
+	analysistest.Run(t, analysistest.TestData(), detect.P3, "p3")
+}
+
+func TestP4(t *testing.T) {
+	analysistest.Run(t, analysistest.TestData(), detect.P4, "p4")
+}

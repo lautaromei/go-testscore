@@ -9,7 +9,34 @@ import "go/token"
 type TestModel struct {
 	Module   string     `json:"module"`
 	Packages []PkgModel `json:"packages"` // sorted by PkgPath
+	Matrix   Matrix     `json:"matrix"`   // distribution of tests over size x scope
 }
+
+// Matrix is the size x scope distribution of every test in the module: a fixed
+// 3x3 count, never a map, so its JSON is canonical.
+type Matrix struct {
+	Small  ScopeRow `json:"small"`
+	Medium ScopeRow `json:"medium"`
+	Large  ScopeRow `json:"large"`
+}
+
+// ScopeRow holds the per-scope counts of one size band.
+type ScopeRow struct {
+	Narrow int `json:"narrow"`
+	Medium int `json:"medium"`
+	Broad  int `json:"broad"`
+}
+
+// Size and Scope band values.
+const (
+	SizeSmall  = "small"
+	SizeMedium = "medium"
+	SizeLarge  = "large"
+
+	ScopeNarrow = "narrow"
+	ScopeMedium = "medium"
+	ScopeBroad  = "broad"
+)
 
 // PkgModel holds the tests of a single analyzed test package variant.
 type PkgModel struct {
@@ -29,6 +56,9 @@ type TestFunc struct {
 	Line     int         `json:"line"`     // 1-based line of the func or subtest call
 	SetupLOC int         `json:"setupLOC"` // lines of setup before the first SUT call
 	Caps     []string    `json:"caps"`     // capability names, canonical order
+	Size     string      `json:"size"`     // small | medium | large, from caps
+	Scope    string      `json:"scope"`    // narrow | medium | broad, from fixture composition
+	CondSkip bool        `json:"condSkip"` // test may be skipped conditionally (phantom coverage)
 	SUTCalls []SUTCall   `json:"sutCalls"` // sorted by Line, then Func
 	Asserts  []Assert    `json:"asserts"`  // sorted by Line, then Origin
 	Doubles  []DoubleUse `json:"doubles"`  // distinct double types, sorted by Pkg, Type

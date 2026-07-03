@@ -43,11 +43,25 @@ func runTestModel(pass *analysis.Pass) (any, error) {
 		return (*model.PkgModel)(nil), nil
 	}
 	tc := &tmContext{
-		pass:    pass,
-		sut:     sut.SUTPkg,
-		sinks:   pass.ResultOf[AssertSink].(map[*types.Func]bool),
-		caps:    pass.ResultOf[Capability].(map[*types.Func]CapSet),
-		doubles: pass.ResultOf[Double].(map[*types.TypeName]bool),
+		pass:       pass,
+		sut:        sut.SUTPkg,
+		sinks:      pass.ResultOf[AssertSink].(map[*types.Func]bool),
+		caps:       pass.ResultOf[Capability].(map[*types.Func]CapSet),
+		doubles:    pass.ResultOf[Double].(map[*types.TypeName]bool),
+		modulePath: modulePathOf(pass),
+		localFuncs: map[*types.Func]*ast.FuncDecl{},
+		skipCache:  map[*types.Func]bool{},
+	}
+	for _, file := range pass.Files {
+		for _, decl := range file.Decls {
+			fd, ok := decl.(*ast.FuncDecl)
+			if !ok || fd.Body == nil {
+				continue
+			}
+			if fn, ok := pass.TypesInfo.Defs[fd.Name].(*types.Func); ok && fn != nil {
+				tc.localFuncs[fn] = fd
+			}
+		}
 	}
 
 	var tests []model.TestFunc
@@ -74,11 +88,21 @@ func runTestModel(pass *analysis.Pass) (any, error) {
 }
 
 type tmContext struct {
-	pass    *analysis.Pass
-	sut     *types.Package
-	sinks   map[*types.Func]bool
-	caps    map[*types.Func]CapSet
-	doubles map[*types.TypeName]bool
+	pass       *analysis.Pass
+	sut        *types.Package
+	sinks      map[*types.Func]bool
+	caps       map[*types.Func]CapSet
+	doubles    map[*types.TypeName]bool
+	modulePath string
+	localFuncs map[*types.Func]*ast.FuncDecl
+	skipCache  map[*types.Func]bool
+}
+
+func modulePathOf(pass *analysis.Pass) string {
+	if pass.Module != nil {
+		return pass.Module.Path
+	}
+	return ""
 }
 
 // isTestFuncDecl reports whether fd is a runnable test: a TestXxx function whose
@@ -210,6 +234,9 @@ func (tc *tmContext) buildOne(fd *ast.FuncDecl, name string, linePos token.Pos, 
 	var asserts []model.Assert
 	var caps CapSet
 	doubleSet := map[*types.TypeName]bool{}
+	realPkgs := map[string]bool{}
+	httpEntry := false
+	condSkip := false
 
 	recordDouble := func(e ast.Expr) {
 		if t := tc.pass.TypesInfo.TypeOf(e); t != nil {
@@ -220,12 +247,25 @@ func (tc *tmContext) buildOne(fd *ast.FuncDecl, name string, linePos token.Pos, 
 	}
 	tc.walkRegion(fd.Body, targetLit, litSet, func(n ast.Node) {
 		switch x := n.(type) {
+		case *ast.IfStmt:
+			if tc.ifGuardsSkip(x) {
+				condSkip = true // a testing.TB Skip call guarded by a condition
+			}
 		case *ast.CallExpr:
 			if _, _, isSub := tc.subtestArgs(x); isSub {
 				return // a subtest runner is structure, not an assertion or SUT call
 			}
 			if IsSUTCall(tc.pass.TypesInfo, x, tc.sut) {
 				sutCalls = append(sutCalls, model.SUTCall{Line: tc.line(x.Pos()), Func: calleeName(x)})
+				tc.collectRealImplPkgs(x, realPkgs)
+			}
+			if tc.isServeHTTPCall(x) {
+				httpEntry = true // entry through the module's HTTP adapter
+			}
+			if tc.isSkipNamedCall(x) {
+				condSkip = true // a Skip*(t) helper conditionally skips the test
+			} else if callee := calleeFunc(tc.pass.TypesInfo, x); callee != nil && tc.funcCanSkip(callee, map[*types.Func]bool{}) {
+				condSkip = true // a local helper transitively skips the test
 			}
 			if tc.isAssertCall(x) {
 				// An assert sink's own I/O (e.g. an assert library reading the
@@ -252,6 +292,9 @@ func (tc *tmContext) buildOne(fd *ast.FuncDecl, name string, linePos token.Pos, 
 		File:     tc.pass.Fset.Position(linePos).Filename,
 		Line:     tc.line(linePos),
 		Caps:     nonNilStrings(caps.Names()),
+		Size:     sizeOf(caps),
+		Scope:    scopeOf(len(realPkgs), httpEntry, caps),
+		CondSkip: condSkip,
 		SUTCalls: sutCalls,
 		Asserts:  asserts,
 		Doubles:  doublesSlice(doubleSet),
