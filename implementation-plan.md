@@ -364,6 +364,9 @@ ver exit 1 con F1 y fingerprint nuevo.
 contra `encoding/json`, `os`, `testing` y `net/http` sin panic ni stack overflow; dos corridas
 producen exactamente los mismos bytes.
 
+La siguiente fase de producto —calibración de precisión y scores— se especifica por separado
+en `calibration-plan.md`. No forma parte del paso 12.
+
 ## Fuera de alcance de v1 (NO implementar aunque parezca fácil)
 
 - Mutation testing (job separado, otra fase).

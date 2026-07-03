@@ -97,3 +97,7 @@ La v1 (pasos 0–11) está completa. El detalle de implementación, criterios de
 commits por fase está en [`implementation-plan.md`](implementation-plan.md). Quedan fuera de
 esta versión el modo `-diff`, SSA/callgraph global, caché incremental, mutation testing,
 autofixes y cualquier análisis con LLM.
+
+El score actual es experimental. La metodología prevista para medir precisión, reducir falsos
+positivos y hacer comparables módulos de distinto tamaño está en
+[`calibration-plan.md`](calibration-plan.md).
