@@ -23,6 +23,7 @@ La v1 quedó completada el 3 de julio de 2026. Cada paso conserva su commit inde
 | 9 | completado | `393d138` |
 | 10 | completado | `94149b9` |
 | 11 | completado | `b5205bc` |
+| 12 | completado | `step 12` |
 
 Validación final: `go build ./...`, `go vet ./...`, `go test ./...`, `go test -race ./...`
 y comparación byte a byte de dos ejecuciones de `testscore -json ./...`. El modo `-diff`
@@ -349,6 +350,19 @@ entre outputs. Correr con `-race` sin data races.
 **Aceptación**: flujo completo sobre testigo-usage documentado en README del módulo:
 generar baseline, introducir a mano un test malo (assert de `err.Error()` con contains),
 ver exit 1 con F1 y fingerprint nuevo.
+
+## Paso 12 — Robustez de origin-flow y soporte de stdlib
+
+- La resolución léxica de orígenes debe detectar ciclos entre identificadores, asignaciones,
+  llamadas y receptores. Un ciclo devuelve `Origin: "unknown"`; nunca debe recursar sin límite.
+- Añadir una regresión con una asignación autorreferencial, por ejemplo
+  `values = append(values, value)`, cuyo valor se entrega después a un assert sink.
+- Añadir smoke tests que ejecuten el pipeline completo sobre paquetes sin módulo de la stdlib.
+  Las rutas de sus archivos deben ser deterministas y no depender del checkout del proyecto.
+
+**Aceptación**: `go test ./...` y `go test -race ./...` en verde; ejecutar `testscore -json`
+contra `encoding/json`, `os`, `testing` y `net/http` sin panic ni stack overflow; dos corridas
+producen exactamente los mismos bytes.
 
 ## Fuera de alcance de v1 (NO implementar aunque parezca fácil)
 

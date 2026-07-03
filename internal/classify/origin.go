@@ -63,7 +63,16 @@ func strongerOrigin(a, b string) string {
 // assignments, selector/index/deref chains and type conversions to a root value.
 // It never guesses: an unresolved value is model.OriginUnknown.
 func (tc *tmContext) classifyOrigin(expr ast.Expr, assigns assignMap) string {
+	return tc.classifyOriginSeen(expr, assigns, map[ast.Expr]bool{})
+}
+
+func (tc *tmContext) classifyOriginSeen(expr ast.Expr, assigns assignMap, seen map[ast.Expr]bool) string {
 	e := unparen(expr)
+	if seen[e] {
+		return model.OriginUnknown
+	}
+	seen[e] = true
+	defer delete(seen, e)
 	if tc.isErrorStringExpr(e) {
 		return model.OriginErrorString
 	}
@@ -73,24 +82,24 @@ func (tc *tmContext) classifyOrigin(expr ast.Expr, assigns assignMap) string {
 	case *ast.CompositeLit:
 		return model.OriginLiteral
 	case *ast.Ident:
-		return tc.classifyIdent(x, assigns)
+		return tc.classifyIdent(x, assigns, seen)
 	case *ast.SelectorExpr:
-		return tc.classifyOrigin(x.X, assigns)
+		return tc.classifyOriginSeen(x.X, assigns, seen)
 	case *ast.IndexExpr:
-		return tc.classifyOrigin(x.X, assigns)
+		return tc.classifyOriginSeen(x.X, assigns, seen)
 	case *ast.StarExpr:
-		return tc.classifyOrigin(x.X, assigns)
+		return tc.classifyOriginSeen(x.X, assigns, seen)
 	case *ast.UnaryExpr:
-		return tc.classifyOrigin(x.X, assigns)
+		return tc.classifyOriginSeen(x.X, assigns, seen)
 	case *ast.BinaryExpr:
-		return strongerOrigin(tc.classifyOrigin(x.X, assigns), tc.classifyOrigin(x.Y, assigns))
+		return strongerOrigin(tc.classifyOriginSeen(x.X, assigns, seen), tc.classifyOriginSeen(x.Y, assigns, seen))
 	case *ast.CallExpr:
-		return tc.classifyCall(x, assigns)
+		return tc.classifyCall(x, assigns, seen)
 	}
 	return model.OriginUnknown
 }
 
-func (tc *tmContext) classifyIdent(x *ast.Ident, assigns assignMap) string {
+func (tc *tmContext) classifyIdent(x *ast.Ident, assigns assignMap, seen map[ast.Expr]bool) string {
 	obj := tc.pass.TypesInfo.ObjectOf(x)
 	if obj == nil {
 		return model.OriginUnknown
@@ -109,26 +118,26 @@ func (tc *tmContext) classifyIdent(x *ast.Ident, assigns assignMap) string {
 		return model.OriginDoubleState
 	}
 	if rhs := assigns.nearest(obj, x.Pos()); rhs != nil {
-		return tc.classifyOrigin(rhs, assigns)
+		return tc.classifyOriginSeen(rhs, assigns, seen)
 	}
 	return model.OriginUnknown
 }
 
-func (tc *tmContext) classifyCall(x *ast.CallExpr, assigns assignMap) string {
+func (tc *tmContext) classifyCall(x *ast.CallExpr, assigns assignMap, seen map[ast.Expr]bool) string {
 	if IsSUTCall(tc.pass.TypesInfo, x, tc.sut) {
 		return model.OriginSUTReturn
 	}
 	if tv, ok := tc.pass.TypesInfo.Types[unparen(x.Fun)]; ok && tv.IsType() && len(x.Args) == 1 {
-		return tc.classifyOrigin(x.Args[0], assigns) // type conversion T(v)
+		return tc.classifyOriginSeen(x.Args[0], assigns, seen) // type conversion T(v)
 	}
 	if sel, ok := unparen(x.Fun).(*ast.SelectorExpr); ok {
-		return tc.classifyOrigin(sel.X, assigns) // method call: classify by receiver
+		return tc.classifyOriginSeen(sel.X, assigns, seen) // method call: classify by receiver
 	}
 	if id, ok := unparen(x.Fun).(*ast.Ident); ok {
 		if _, isBuiltin := tc.pass.TypesInfo.ObjectOf(id).(*types.Builtin); isBuiltin {
 			best := ""
 			for _, a := range x.Args {
-				best = strongerOrigin(best, tc.classifyOrigin(a, assigns))
+				best = strongerOrigin(best, tc.classifyOriginSeen(a, assigns, seen))
 			}
 			if best != "" {
 				return best // e.g. len(double.Calls()) reads double state

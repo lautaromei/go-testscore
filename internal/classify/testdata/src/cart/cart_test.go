@@ -25,3 +25,13 @@ func TestNew(t *testing.T) {
 	}
 	_ = dataFixture{name: "x", qty: 1}
 }
+
+// Regression: following the assignment for values reaches append's values
+// argument and therefore the same assignment again. Origin flow must terminate.
+func TestSelfReferentialAssignment(t *testing.T) {
+	var values []int
+	values = append(values, 1)
+	if len(values) != 1 {
+		t.Errorf("values = %v", values)
+	}
+}

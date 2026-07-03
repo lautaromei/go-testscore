@@ -39,3 +39,20 @@ func TestCLIJSON(t *testing.T) {
 		t.Fatalf("not JSON: %q", out.String())
 	}
 }
+
+func TestCLIStandardLibrary(t *testing.T) {
+	var out, stderr bytes.Buffer
+	args := []string{"-json", "encoding/json", "os", "testing", "net/http"}
+	if code := run(args, &out, &stderr); code != 0 {
+		t.Fatalf("exit %d: %s", code, stderr.String())
+	}
+	first := append([]byte(nil), out.Bytes()...)
+	out.Reset()
+	stderr.Reset()
+	if code := run(args, &out, &stderr); code != 0 {
+		t.Fatalf("second run exit %d: %s", code, stderr.String())
+	}
+	if !bytes.Equal(first, out.Bytes()) {
+		t.Fatal("stdlib report differs between runs")
+	}
+}
