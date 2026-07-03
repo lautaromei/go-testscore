@@ -8,6 +8,7 @@ import (
 	"github.com/lautaromei/testscore/internal/classify"
 	"github.com/lautaromei/testscore/internal/load"
 	"github.com/lautaromei/testscore/internal/model"
+	"golang.org/x/tools/go/analysis"
 )
 
 // BuildTestModel runs the classifier pipeline over a loaded corpus and assembles
@@ -20,6 +21,11 @@ import (
 // The returned Results is the raw driver output (per-package results and any
 // diagnostics), handy for callers that also run detectors in the same pass.
 func BuildTestModel(corpus *load.Corpus) (*model.TestModel, *Results, error) {
+	return Analyze(corpus)
+}
+
+// Analyze builds the model and optionally runs detectors in the same pass.
+func Analyze(corpus *load.Corpus, analyzers ...*analysis.Analyzer) (*model.TestModel, *Results, error) {
 	overrides, err := classify.LoadCapabilityOverrides(corpus.Dir)
 	if err != nil {
 		return nil, nil, err
@@ -36,7 +42,10 @@ func BuildTestModel(corpus *load.Corpus) (*model.TestModel, *Results, error) {
 	}
 	classify.AssertionPackages = assertionPackages(pre)
 
-	res, err := Run(corpus.Pkgs, classify.TestModel)
+	if len(analyzers) == 0 {
+		analyzers = []*analysis.Analyzer{classify.TestModel}
+	}
+	res, err := Run(corpus.Pkgs, analyzers...)
 	if err != nil {
 		return nil, nil, err
 	}

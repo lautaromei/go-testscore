@@ -1,0 +1,19 @@
+weights:
+  interactionRatio: 8
+  errorStringCompare: 10
+  assertionHelper: 4
+  sleepInTest: 10
+  narrowLarge: 12
+  intentMismatch: 3
+  phantomSkip: 6
+thresholds:
+  interactionRatio: 2.0
+  setupLOC: 15
+targets:
+  smallNarrow: 80
+  medium: 15
+  largeBroad: 5
+severity:
+  small: medium
+  medium: high
+  large: high

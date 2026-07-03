@@ -11,6 +11,9 @@ import (
 	"golang.org/x/tools/go/analysis"
 )
 
+// All is the stable detector set used by the CLI.
+var All = []*analysis.Analyzer{F1, D1, L4, C1, P2, P3, P4}
+
 // pkgModel returns the TestModel for the analyzed package, or nil when the
 // package is not a test package.
 func pkgModel(pass *analysis.Pass) *model.PkgModel {
