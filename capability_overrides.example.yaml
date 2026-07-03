@@ -1,0 +1,23 @@
+# capability_overrides.yaml — escape hatch for opaque dependencies.
+#
+# Place a file named exactly `capability_overrides.yaml` at the root of the
+# module you analyze. It is OPTIONAL: without it, capabilities are derived from
+# source alone via transitive Facts, which already covers any dependency whose
+# source is available (the default with go/packages NeedDeps).
+#
+# Use this only for dependencies go/analysis cannot see through: CGO wrappers,
+# assembly/syscall-heavy packages, or code generated at build time. Each entry
+# grants the listed capabilities to EVERY function of that import path, so any
+# call reaching into the package propagates them to its callers.
+#
+# Format: importpath -> list of capability names.
+# Valid names: Net, Loopback, FS, Proc, Env, Sleep, DB
+#
+# Examples:
+
+github.com/mattn/go-sqlite3:
+  - DB
+  - FS
+
+github.com/some/cgo-net-client:
+  - Net
