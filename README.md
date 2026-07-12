@@ -1,4 +1,4 @@
-# testscore
+# go-testscore
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Go 1.25](https://img.shields.io/badge/Go-1.25-00ADD8.svg)](go.mod)

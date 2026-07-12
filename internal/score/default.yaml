@@ -1,11 +1,3 @@
-# referenceDensity = max(0.02, unique findings / 3,491 reviewed tests). Denominator
-# re-derived 2026-07-05 (Fase 15.3): stdlib sweep (encoding/json, os, testing, net/http;
-# 1,038 tests) + three real OSS Go services frozen by commit hash (go-shiori/shiori,
-# owncast/owncast, authelia/authelia; 2,453 tests) — see calibration-plan.md 15.3 for the
-# exact commits and the reasoning (stdlib alone under-represents idiomatic application code).
-# recallSynthetic = detected / seeded true-positive cases in testdata/calibration/corpus
-# (module calibration-corpus). It is a deterministic upper bound, not a real-world recall
-# estimate: see docs/scoring-v2-calibration.md for the caveat.
 rules:
   interaction-ratio: {weight: 8, cap: 28, status: calibrated, precision: 0.965517, support: 30, referenceDensity: 0.020000, recallSynthetic: 1.000000, severity: medium}
   error-string-compare: {weight: 10, cap: 35, status: calibrated, precision: 1.000000, support: 35, referenceDensity: 0.020000, recallSynthetic: 1.000000, severity: medium}
@@ -39,26 +31,13 @@ targets:
   smallNarrow: 80
   medium: 15
   largeBroad: 5
-# categoryWeights: relative weight of each category in the single overall score
-# (a weighted power mean). NOT corpus-derived — an explicit editorial prior:
-# coupling/fragility (does the test verify real behavior, does it survive
-# refactors) count full; legibility softer; determinism discounted for its
-# mono-rule (sleep-only) signal; pyramid is a suite-shape meta-signal. Editable.
-# Changing these requires re-running `testscore calibrate` (the overall curve is
-# re-anchored on top of them).
 categoryWeights:
   coupling: 1.0
   fragility: 1.0
   legibility: 0.7
   determinism: 0.6
   pyramid: 0.5
-# overall: logistic that maps the worst-dominating power mean of the published
-# categories into the single 1-100 score, resolved by `testscore calibrate` so
-# the bad corpus base lands at ~35 and the clean corpus base at ~95.
 overall: {midpoint: 51.402984, steepness: 0.066316}
-# anchors: affine published = a*raw + b per category, resolved by
-# `testscore calibrate` from the bad corpus (~35) and the clean corpus (~95),
-# validated against the stdlib sweep (60-85 band).
 anchors:
   coupling: {a: 1.714286, b: -76.428571}
   fragility: {a: 1.000000, b: 0.000000}
