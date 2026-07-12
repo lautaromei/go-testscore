@@ -18,21 +18,33 @@ func (tc *tmContext) isAssertCall(call *ast.CallExpr) bool {
 	if callee == nil {
 		return false
 	}
-	if tc.sinks[callee] {
-		return true
-	}
-	var fact IsAssertSink
-	return tc.pass.ImportObjectFact(callee, &fact)
+	_, ok := tc.sinkProfile(callee)
+	return ok
 }
 
 // assertOrigin classifies an assertion by the origin of the value it verifies.
 // Each non-handle argument is classified and the strongest origin wins, so an
 // assertion that both reads a SUT return and compares an error's string message
 // surfaces as error-string.
+//
+// A method-call assertion whose receiver is a test double is an interaction
+// verification even when no argument reveals it: mock.AssertCalled(t, "Foo"),
+// mock.AssertExpectations(t) and any hand-rolled spy.verify(t) fail on how the
+// SUT collaborated, not on what it returned. Their payload is a method-name
+// string or nothing, so an argument-only scan misses them and C1 never sees the
+// interaction. Keying on the receiver's double type keeps this structural and
+// library-agnostic — the same IsDouble Fact that classifies a spy's field reads.
 func (tc *tmContext) assertOrigin(call *ast.CallExpr, assigns assignMap) string {
 	best := ""
+	if sel, ok := unparen(call.Fun).(*ast.SelectorExpr); ok {
+		if t := tc.pass.TypesInfo.TypeOf(sel.X); t != nil {
+			if _, _, ok := tc.doubleType(t); ok {
+				best = strongerOrigin(best, model.OriginDoubleState)
+			}
+		}
+	}
 	for _, a := range call.Args {
-		if t := tc.pass.TypesInfo.TypeOf(a); t != nil && isTestingHandleType(t) {
+		if t := tc.pass.TypesInfo.TypeOf(a); t != nil && isAssertHandleType(t) {
 			continue // the testing handle is not a verified value
 		}
 		best = strongerOrigin(best, tc.classifyOrigin(a, assigns))
@@ -176,6 +188,14 @@ func (tc *tmContext) isErrorStringExpr(e ast.Expr) bool {
 	}
 	rt := tc.pass.TypesInfo.TypeOf(call)
 	return rt != nil && isStringType(rt)
+}
+
+// isReflectDeepEqualCall reports whether call invokes reflect.DeepEqual,
+// matched by resolved function identity (package "reflect", name
+// "DeepEqual"), never by the textual name a user wrote for an import alias.
+func isReflectDeepEqualCall(info *types.Info, call *ast.CallExpr) bool {
+	fn, ok := calleeObject(info, call).(*types.Func)
+	return ok && fn.Name() == "DeepEqual" && fn.Pkg() != nil && fn.Pkg().Path() == "reflect"
 }
 
 var errorIface = types.Universe.Lookup("error").Type().Underlying().(*types.Interface)

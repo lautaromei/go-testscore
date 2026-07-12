@@ -1,11 +1,37 @@
-weights:
-  interactionRatio: 8
-  errorStringCompare: 10
-  assertionHelper: 4
-  sleepInTest: 10
-  narrowLarge: 12
-  intentMismatch: 3
-  phantomSkip: 6
+# referenceDensity = max(0.02, unique findings / 3,491 reviewed tests). Denominator
+# re-derived 2026-07-05 (Fase 15.3): stdlib sweep (encoding/json, os, testing, net/http;
+# 1,038 tests) + three real OSS Go services frozen by commit hash (go-shiori/shiori,
+# owncast/owncast, authelia/authelia; 2,453 tests) — see calibration-plan.md 15.3 for the
+# exact commits and the reasoning (stdlib alone under-represents idiomatic application code).
+# recallSynthetic = detected / seeded true-positive cases in testdata/calibration/corpus
+# (module calibration-corpus). It is a deterministic upper bound, not a real-world recall
+# estimate: see docs/scoring-v2-calibration.md for the caveat.
+rules:
+  interaction-ratio: {weight: 8, cap: 28, status: calibrated, precision: 0.965517, support: 30, referenceDensity: 0.020000, recallSynthetic: 1.000000, severity: medium}
+  error-string-compare: {weight: 10, cap: 35, status: calibrated, precision: 1.000000, support: 35, referenceDensity: 0.020000, recallSynthetic: 1.000000, severity: medium}
+  assertion-helper: {weight: 4, cap: 25, status: calibrated, precision: 0.941176, support: 34, referenceDensity: 0.020000, recallSynthetic: 1.000000, severity: medium}
+  sleep-in-test: {weight: 10, cap: 35, status: calibrated, precision: 1.000000, support: 30, referenceDensity: 0.040676, recallSynthetic: 1.000000, severity: high}
+  narrow-large: {weight: 12, cap: 42, status: calibrated, precision: 0.960000, support: 31, referenceDensity: 0.020911, recallSynthetic: 1.000000, severity: high}
+  intent-mismatch: {weight: 3, cap: 16, status: calibrated, precision: 1.000000, support: 40, referenceDensity: 0.020000, recallSynthetic: 1.000000, severity: high}
+  phantom-skip: {weight: 6, cap: 21, status: calibrated, precision: 1.000000, support: 32, referenceDensity: 0.131195, recallSynthetic: 1.000000, severity: high}
+  oversized-setup: {weight: 4, cap: 25, status: calibrated, precision: 0.911111, support: 45, referenceDensity: 0.048697, recallSynthetic: 1.000000, severity: medium}
+  deepequal-assert: {weight: 6, cap: 25, status: calibrated, precision: 1.000000, support: 33, referenceDensity: 0.020000, recallSynthetic: 1.000000, severity: medium}
+  helper-missing-marker: {weight: 3, cap: 18, status: calibrated, precision: 1.000000, support: 39, referenceDensity: 0.160699, recallSynthetic: 1.000000, severity: low}
+  mock-logic: {weight: 6, cap: 25, status: calibrated, precision: 1.000000, support: 19, referenceDensity: 0.020000, recallSynthetic: 1.000000, severity: medium}
+severityMultipliers:
+  low: 0.5
+  medium: 1.0
+  high: 2.0
+  critical: 4.0
+aggregation:
+  packageWeight: sqrt-tests
+  repeatCurve: log2
+  presenceFloor: 0.5
+  moduleMean: power-neg2
+  pyramidAlpha: 0.5
+  mockMidpoint: 5.0
+  mockSteepness: 0.45
+  mockLogicWeight: 4.0
 thresholds:
   interactionRatio: 2.0
   setupLOC: 15
@@ -13,7 +39,29 @@ targets:
   smallNarrow: 80
   medium: 15
   largeBroad: 5
-severity:
-  small: medium
-  medium: high
-  large: high
+# categoryWeights: relative weight of each category in the single overall score
+# (a weighted power mean). NOT corpus-derived — an explicit editorial prior:
+# coupling/fragility (does the test verify real behavior, does it survive
+# refactors) count full; legibility softer; determinism discounted for its
+# mono-rule (sleep-only) signal; pyramid is a suite-shape meta-signal. Editable.
+# Changing these requires re-running `testscore calibrate` (the overall curve is
+# re-anchored on top of them).
+categoryWeights:
+  coupling: 1.0
+  fragility: 1.0
+  legibility: 0.7
+  determinism: 0.6
+  pyramid: 0.5
+# overall: logistic that maps the worst-dominating power mean of the published
+# categories into the single 1-100 score, resolved by `testscore calibrate` so
+# the bad corpus base lands at ~35 and the clean corpus base at ~95.
+overall: {midpoint: 51.402984, steepness: 0.066316}
+# anchors: affine published = a*raw + b per category, resolved by
+# `testscore calibrate` from the bad corpus (~35) and the clean corpus (~95),
+# validated against the stdlib sweep (60-85 band).
+anchors:
+  coupling: {a: 1.714286, b: -76.428571}
+  fragility: {a: 1.000000, b: 0.000000}
+  legibility: {a: 1.800000, b: -85.000000}
+  determinism: {a: 2.500000, b: -155.000000}
+  pyramid: {a: 1.000000, b: 0.000000}

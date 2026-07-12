@@ -47,3 +47,36 @@ func TestBalanced(t *testing.T) {
 	eqi(t, got, 1)
 	eqi(t, len(s.Calls()), 1)
 }
+
+// mockStore verifies interactions the testify/gomock way: through a method on
+// the double itself (AssertGot), not by passing a recorded-state field to an
+// assert helper. The value under verification never appears as an argument, so
+// only the receiver's double type reveals this as an interaction assertion.
+type mockStore struct {
+	got []string
+}
+
+func (m *mockStore) Get(id string) int {
+	m.got = append(m.got, id)
+	return 1
+}
+
+func (m *mockStore) AssertGot(t *testing.T, id string) {
+	t.Helper()
+	for _, g := range m.got {
+		if g == id {
+			return
+		}
+	}
+	t.Fatalf("expected Get(%s)", id)
+}
+
+func TestInteractionsViaReceiver(t *testing.T) { // want `interactions much more than state`
+	m := &mockStore{}
+	svc := c1.New(m)
+	svc.Do("a")
+	svc.Do("b")
+	m.AssertGot(t, "a")
+	m.AssertGot(t, "b")
+	m.AssertGot(t, "a")
+}

@@ -7,6 +7,8 @@ import (
 	"golang.org/x/tools/go/packages"
 )
 
+var errorInterface = types.Universe.Lookup("error").Type().Underlying().(*types.Interface)
+
 // BuildConsumedInterfaces collects every non-empty interface used as a parameter
 // of an exported function in a non-test package of the module, across the whole
 // import closure of pkgs. It is the module-wide set the double classifier needs:
@@ -60,6 +62,9 @@ func BuildConsumedInterfaces(pkgs []*packages.Package) []*types.Interface {
 				iface, ok := params.At(i).Type().Underlying().(*types.Interface)
 				if !ok || iface.NumMethods() == 0 || seen[iface] {
 					continue
+				}
+				if types.Identical(iface, errorInterface) {
+					continue // every error implements it; errors are not doubles
 				}
 				seen[iface] = true
 				out = append(out, iface)

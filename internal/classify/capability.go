@@ -207,7 +207,7 @@ func stepCaps(pass *analysis.Pass, body *ast.BlockStmt, safe map[types.Object]bo
 			acc |= local[callee]
 			var f HasCapability
 			if pass.ImportObjectFact(callee, &f) {
-				acc |= f.Caps
+				acc |= stripForeignSleep(f.Caps, callee, modulePathOfPass(pass))
 			}
 			if callee.Pkg() != nil {
 				acc |= Overrides[callee.Pkg().Path()]
@@ -216,6 +216,39 @@ func stepCaps(pass *analysis.Pass, body *ast.BlockStmt, safe map[types.Object]bo
 		return true
 	})
 	return acc
+}
+
+// stripForeignSleep drops CapSleep from capabilities imported from a package
+// outside the analyzed module. A sleep buried inside a dependency's own
+// implementation (an httptest.Server draining connections on Close, for one)
+// is not a wait the test author wrote or could replace with a condition; only
+// sleeps reached through the module's own code — or called directly — are the
+// test's smell. Same-package propagation is unaffected: it flows through the
+// local map, not Facts.
+func stripForeignSleep(caps CapSet, callee *types.Func, modulePath string) CapSet {
+	if caps&CapSleep == 0 || callee.Pkg() == nil {
+		return caps
+	}
+	// Without a module (GOPATH mode, GOROOT) or inside the std packaging
+	// artifact there is no ownership boundary to share sleeps across: each
+	// package keeps only its own. net/http's tests do not own httptest's
+	// internals any more than a user module does.
+	if modulePath == "" || modulePath == "std" {
+		return caps &^ CapSleep
+	}
+	p := callee.Pkg().Path()
+	if p == modulePath || strings.HasPrefix(p, modulePath+"/") {
+		return caps
+	}
+	return caps &^ CapSleep
+}
+
+// modulePathOfPass mirrors testmodel's modulePathOf for the capability pass.
+func modulePathOfPass(pass *analysis.Pass) string {
+	if pass.Module != nil {
+		return pass.Module.Path
+	}
+	return ""
 }
 
 func matchRoot(info *types.Info, call *ast.CallExpr) (CapSet, bool) {
@@ -227,7 +260,11 @@ func matchRoot(info *types.Info, call *ast.CallExpr) (CapSet, bool) {
 	pkg, recv, name := funcIdentity(fn)
 	for _, r := range roots {
 		if r.pkg == pkg && r.recv == recv && r.name == name {
-			return r.cap, true
+			rc := r.cap
+			if rc&CapNet != 0 && hasLoopbackArg(info, call) {
+				rc = (rc &^ CapNet) | CapLoopback
+			}
+			return rc, true
 		}
 	}
 	return 0, false
@@ -257,6 +294,65 @@ func funcIdentity(fn *types.Func) (pkg, recv, name string) {
 		}
 	}
 	return pkg, recv, fn.Name()
+}
+
+// hasLoopbackArg reports whether a network root call explicitly targets the
+// local host: an address argument containing a loopback literal (127.0.0.1,
+// [::1], localhost) anywhere in its expression, derived from the Addr() of a
+// listener the test owns (net.Dial("tcp", ln.Addr().String())), or the URL
+// field of an httptest.Server/TLS server the test started (http.Get(ts.URL)).
+// Such a call is CapLoopback — a self-contained local server — not the open
+// network. An address that arrives opaquely (a parameter, a config value)
+// stays CapNet.
+func hasLoopbackArg(info *types.Info, call *ast.CallExpr) bool {
+	loopback := false
+	for _, arg := range call.Args {
+		ast.Inspect(arg, func(n ast.Node) bool {
+			switch x := n.(type) {
+			case *ast.BasicLit:
+				if x.Kind != token.STRING {
+					return true
+				}
+				s, err := strconv.Unquote(x.Value)
+				if err != nil {
+					return true
+				}
+				if strings.Contains(s, "127.0.0.1") || strings.Contains(s, "[::1]") || strings.HasPrefix(s, "localhost") {
+					loopback = true
+				}
+			case *ast.CallExpr:
+				if sel, ok := unparen(x.Fun).(*ast.SelectorExpr); ok && sel.Sel.Name == "Addr" && len(x.Args) == 0 {
+					if fn, ok := info.Uses[sel.Sel].(*types.Func); ok && fn.Pkg() != nil && fn.Pkg().Path() == "net" {
+						loopback = true // the test dials its own listener's address
+					}
+				}
+			case *ast.SelectorExpr:
+				if x.Sel.Name == "URL" && isHTTPTestServerType(info.TypeOf(x.X)) {
+					loopback = true // ts.URL: the test's own httptest server, not the open network
+				}
+			}
+			return !loopback
+		})
+		if loopback {
+			return true
+		}
+	}
+	return false
+}
+
+// isHTTPTestServerType reports whether t is httptest.Server or *httptest.Server:
+// the type of both httptest.NewServer and httptest.NewTLSServer's result, so a
+// single check covers the plain and TLS variants alike.
+func isHTTPTestServerType(t types.Type) bool {
+	if p, ok := t.(*types.Pointer); ok {
+		t = p.Elem()
+	}
+	named, ok := t.(*types.Named)
+	if !ok {
+		return false
+	}
+	obj := named.Obj()
+	return obj.Pkg() != nil && obj.Pkg().Path() == "net/http/httptest" && obj.Name() == "Server"
 }
 
 // isSafeFSArg reports whether the path argument (arg 0) of an FS root call comes

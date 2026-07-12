@@ -102,3 +102,44 @@ func ids(c *Corpus) []string {
 	}
 	return out
 }
+
+// hasTestVariant reports whether any loaded package is a bracketed test variant
+// (ID != PkgPath) carrying compiled _test.go syntax.
+func hasTestVariant(c *Corpus) bool {
+	for _, p := range c.Pkgs {
+		if p.ID != p.PkgPath {
+			return true
+		}
+	}
+	return false
+}
+
+// TestLoadWithTags_SelectsTaggedTests checks that a test file guarded by
+// //go:build unit is invisible to a plain Load but included once the matching
+// build tag is passed. This is the search-engine failure mode: whole suites
+// behind //go:build unit vanish without -tags, so the analysis sees no tests.
+func TestLoadWithTags_SelectsTaggedTests(t *testing.T) {
+	_, thisFile, _, ok := runtime.Caller(0)
+	if !ok {
+		t.Fatal("runtime.Caller failed")
+	}
+	dir := filepath.Join(filepath.Dir(thisFile), "testdata", "tagged")
+
+	// Without the tag, foo_unit_test.go is excluded: no bracketed test variant.
+	plain, err := Load(dir, "./...")
+	if err != nil {
+		t.Fatalf("Load: %v", err)
+	}
+	if hasTestVariant(plain) {
+		t.Errorf("plain Load saw a test variant; //go:build unit file should be excluded")
+	}
+
+	// With -tags unit, the tagged test compiles into a bracketed variant.
+	tagged, err := LoadWithTags(dir, "unit", "./...")
+	if err != nil {
+		t.Fatalf("LoadWithTags: %v", err)
+	}
+	if !hasTestVariant(tagged) {
+		t.Errorf("LoadWithTags(unit) saw no test variant; tagged test should be included")
+	}
+}

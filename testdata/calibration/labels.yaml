@@ -1,0 +1,3313 @@
+cases:
+    - rule: mock-logic
+      module: calibration-corpus
+      package: shop_test
+      file: shop/mocklogic_test.go
+      line: 25
+      fingerprint: fb1c0d4eafed4520
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-07
+    - rule: mock-logic
+      module: authelia
+      package: storage_test
+      file: internal/storage/sql_provider_mock_test.go
+      line: 2112
+      fingerprint: b5a20faee5f0faed
+      label: true-positive
+      reason: DoAndReturn closure casts dest and populates model struct, reimplementing the sqlx scan
+      reviewer: claude-2026-07-07
+    - rule: mock-logic
+      module: authelia
+      package: storage_test
+      file: internal/storage/sql_provider_mock_test.go
+      line: 2149
+      fingerprint: c76acce350dc64a2
+      label: true-positive
+      reason: DoAndReturn closure casts dest and populates model struct, reimplementing the sqlx scan
+      reviewer: claude-2026-07-07
+    - rule: mock-logic
+      module: gomock
+      package: typed_inorder
+      file: mockgen/internal/tests/typed_inorder/input_test.go
+      line: 15
+      fingerprint: 24cb7e9c20908a99
+      label: true-positive
+      reason: Do closure carries logic (gomock exercises its own Do feature)
+      reviewer: claude-2026-07-07
+    - rule: mock-logic
+      module: gomock
+      package: sample_test
+      file: sample/user_test.go
+      line: 56
+      fingerprint: 04a3ba94c8003930
+      label: true-positive
+      reason: Do closure asserts inside the mock (gomock exercises its own Do feature)
+      reviewer: claude-2026-07-07
+    - rule: mock-logic
+      module: gomock
+      package: sample_test
+      file: sample/user_test.go
+      line: 69
+      fingerprint: 4107d926337686a7
+      label: true-positive
+      reason: Do closure sums variadic args and asserts inside the mock
+      reviewer: claude-2026-07-07
+    - rule: mock-logic
+      module: temporal
+      package: history_test
+      file: chasm/lib/callback/tasks_test.go
+      line: 365
+      fingerprint: e9ffc1b13e7fac30
+      label: true-positive
+      reason: hidden require asserts inside DoAndReturn closure
+      reviewer: claude-2026-07-07
+    - rule: mock-logic
+      module: temporal
+      package: history_test
+      file: chasm/lib/nexusoperation/operation_tasks_test.go
+      line: 990
+      fingerprint: fff960431f37f271
+      label: true-positive
+      reason: hidden require asserts inside DoAndReturn closure
+      reviewer: claude-2026-07-07
+    - rule: mock-logic
+      module: temporal
+      package: membership_test
+      file: common/membership/grpc_resolver_test.go
+      line: 32
+      fingerprint: 5abd2b27a1f64f31
+      label: true-positive
+      reason: builds a sub-EXPECT inside the Do closure
+      reviewer: claude-2026-07-07
+    - rule: mock-logic
+      module: temporal
+      package: persistence_test
+      file: common/persistence/execution_manager_test.go
+      line: 59
+      fingerprint: 35b96a952d6f9e27
+      label: true-positive
+      reason: conditional t.Fatalf assertion inside DoAndReturn
+      reviewer: claude-2026-07-07
+    - rule: mock-logic
+      module: temporal
+      package: callbacks_test
+      file: components/callbacks/executors_test.go
+      line: 326
+      fingerprint: f44c96c561de1eee
+      label: true-positive
+      reason: hidden require asserts inside DoAndReturn closure
+      reviewer: claude-2026-07-07
+    - rule: mock-logic
+      module: temporal
+      package: respondworkflowtaskcompleted_test
+      file: service/history/api/respondworkflowtaskcompleted/workflow_size_checker_test.go
+      line: 137
+      fingerprint: e68ed9e8a2e5dd77
+      label: true-positive
+      reason: loop parsing tags inside the Do closure
+      reviewer: claude-2026-07-07
+    - rule: mock-logic
+      module: temporal
+      package: matching_test
+      file: service/matching/user_data_manager_test.go
+      line: 902
+      fingerprint: 12dc260496b54ac2
+      label: true-positive
+      reason: injects random failures inside DoAndReturn
+      reviewer: claude-2026-07-07
+    - rule: mock-logic
+      module: temporal
+      package: build_ids_test
+      file: service/worker/scanner/build_ids/scavenger_test.go
+      line: 80
+      fingerprint: 804b0ca725d438ac
+      label: true-positive
+      reason: computes the return value from the query inside DoAndReturn
+      reviewer: claude-2026-07-07
+    - rule: mock-logic
+      module: temporal
+      package: temporal_test
+      file: temporal/fx_test.go
+      line: 30
+      fingerprint: 07cc3d438456d557
+      label: true-positive
+      reason: hidden require asserts inside DoAndReturn closure
+      reviewer: claude-2026-07-07
+    - rule: mock-logic
+      module: dapr
+      package: grpc_test
+      file: pkg/api/grpc/grpc_test.go
+      line: 3967
+      fingerprint: 2ba0646d1ceb1877
+      label: true-positive
+      reason: hidden assert on the request inside DoAndReturn
+      reviewer: claude-2026-07-07
+    - rule: mock-logic
+      module: dapr
+      package: processor_test
+      file: pkg/runtime/processor/processor_test.go
+      line: 300
+      fingerprint: d429ba90b18e99a2
+      label: true-positive
+      reason: parses and asserts inside the Run closure
+      reviewer: claude-2026-07-07
+    - rule: mock-logic
+      module: dapr
+      package: pubsub_test
+      file: pkg/runtime/processor/pubsub/pubsub_test.go
+      line: 441
+      fingerprint: 5189e900974a6a50
+      label: true-positive
+      reason: cast and assert inside the Run closure
+      reviewer: claude-2026-07-07
+    - rule: mock-logic
+      module: jaeger
+      package: init_test
+      file: cmd/es-rollover/app/init/action_test.go
+      line: 199
+      fingerprint: 0b9d5ff43d630f86
+      label: true-positive
+      reason: casts an arg to a func, invokes it and asserts inside Run
+      reviewer: claude-2026-07-07
+    - rule: assertion-helper
+      module: calibration-corpus
+      package: shop_test
+      file: helpers_test.go
+      line: 14
+      fingerprint: 7b7b46d95679d0e7
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: assertion-helper
+      module: calibration-corpus
+      package: shop_test
+      file: helpers_test.go
+      line: 36
+      fingerprint: 80d5abc7f13b13fa
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: assertion-helper
+      module: calibration-corpus
+      package: shop_test
+      file: helpers_test.go
+      line: 25
+      fingerprint: f7793966e9d5e79c
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: assertion-helper
+      module: stdlib
+      package: net/http
+      file: response_test.go
+      line: 872
+      fingerprint: 052bdbdbe2110932
+      label: true-positive
+      reason: helper oculta una comprobación behavioral
+      reviewer: claude-2026-07-03
+    - rule: assertion-helper
+      module: stdlib
+      package: log/slog
+      file: logger_test.go
+      line: 746
+      fingerprint: 16316c43af6aacb1
+      label: true-positive
+      reason: helper oculta una comprobación behavioral
+      reviewer: claude-2026-07-03
+    - rule: assertion-helper
+      module: stdlib
+      package: container/list
+      file: list_test.go
+      line: 9
+      fingerprint: 1c24215419789676
+      label: true-positive
+      reason: helper oculta una comprobación behavioral
+      reviewer: claude-2026-07-03
+    - rule: assertion-helper
+      module: stdlib
+      package: regexp
+      file: exec_test.go
+      line: 274
+      fingerprint: 210e0e400f97ad19
+      label: false-positive
+      reason: helper de infraestructura o parser de datos de test
+      reviewer: claude-2026-07-03
+    - rule: assertion-helper
+      module: stdlib
+      package: os_test
+      file: root_test.go
+      line: 153
+      fingerprint: 23686b5bcd6c8ac2
+      label: true-positive
+      reason: helper oculta una comprobación behavioral
+      reviewer: claude-2026-07-03
+    - rule: assertion-helper
+      module: stdlib
+      package: bytes_test
+      file: bytes_test.go
+      line: 31
+      fingerprint: 26ba181654c18834
+      label: true-positive
+      reason: helper oculta una comprobación behavioral
+      reviewer: claude-2026-07-03
+    - rule: assertion-helper
+      module: stdlib
+      package: net/http_test
+      file: client_test.go
+      line: 656
+      fingerprint: 2f6c13d21b3574e6
+      label: true-positive
+      reason: helper oculta una comprobación behavioral
+      reviewer: claude-2026-07-03
+    - rule: assertion-helper
+      module: stdlib
+      package: log/slog
+      file: logger_test.go
+      line: 604
+      fingerprint: 30316c815338fb7e
+      label: true-positive
+      reason: helper oculta una comprobación behavioral
+      reviewer: claude-2026-07-03
+    - rule: assertion-helper
+      module: stdlib
+      package: container/list
+      file: list_test.go
+      line: 17
+      fingerprint: 34126f4199a3a688
+      label: true-positive
+      reason: helper oculta una comprobación behavioral
+      reviewer: claude-2026-07-03
+    - rule: assertion-helper
+      module: stdlib
+      package: net
+      file: dnsclient_test.go
+      line: 11
+      fingerprint: 43038169cfcf36b0
+      label: true-positive
+      reason: helper oculta una comprobación behavioral
+      reviewer: claude-2026-07-03
+    - rule: assertion-helper
+      module: stdlib
+      package: crypto/tls
+      file: handshake_server_test.go
+      line: 1708
+      fingerprint: 5057be6ed0ea7059
+      label: true-positive
+      reason: helper oculta una comprobación behavioral
+      reviewer: claude-2026-07-03
+    - rule: assertion-helper
+      module: stdlib
+      package: archive/zip
+      file: reader_test.go
+      line: 682
+      fingerprint: 827f208011420878
+      label: true-positive
+      reason: helper oculta una comprobación behavioral
+      reviewer: claude-2026-07-03
+    - rule: assertion-helper
+      module: stdlib
+      package: bytes_test
+      file: buffer_test.go
+      line: 58
+      fingerprint: 8c92eecd537c0d2e
+      label: true-positive
+      reason: helper oculta una comprobación behavioral
+      reviewer: claude-2026-07-03
+    - rule: assertion-helper
+      module: stdlib
+      package: database/sql
+      file: sql_test.go
+      line: 224
+      fingerprint: 965b9b0665ef4d96
+      label: true-positive
+      reason: helper oculta una comprobación behavioral
+      reviewer: claude-2026-07-03
+    - rule: assertion-helper
+      module: stdlib
+      package: bytes_test
+      file: buffer_test.go
+      line: 121
+      fingerprint: a1cd6de810065590
+      label: true-positive
+      reason: helper oculta una comprobación behavioral
+      reviewer: claude-2026-07-03
+    - rule: assertion-helper
+      module: stdlib
+      package: net/http_test
+      file: clientserver_test.go
+      line: 426
+      fingerprint: a6a9adcb6e806ddd
+      label: true-positive
+      reason: helper oculta una comprobación behavioral
+      reviewer: claude-2026-07-03
+    - rule: assertion-helper
+      module: stdlib
+      package: bufio_test
+      file: bufio_test.go
+      line: 820
+      fingerprint: ae518576c33feb7e
+      label: true-positive
+      reason: helper oculta una comprobación behavioral
+      reviewer: claude-2026-07-03
+    - rule: assertion-helper
+      module: stdlib
+      package: os/signal
+      file: signal_test.go
+      line: 75
+      fingerprint: b763b8f54ccd2656
+      label: true-positive
+      reason: helper oculta una comprobación behavioral
+      reviewer: claude-2026-07-03
+    - rule: assertion-helper
+      module: stdlib
+      package: os/signal
+      file: signal_test.go
+      line: 66
+      fingerprint: bab8e1fd6dfb26d2
+      label: true-positive
+      reason: helper oculta una comprobación behavioral
+      reviewer: claude-2026-07-03
+    - rule: assertion-helper
+      module: stdlib
+      package: container/list
+      file: list_test.go
+      line: 144
+      fingerprint: bda0a050a4e9dd1d
+      label: true-positive
+      reason: helper oculta una comprobación behavioral
+      reviewer: claude-2026-07-03
+    - rule: assertion-helper
+      module: stdlib
+      package: os/signal
+      file: signal_test.go
+      line: 70
+      fingerprint: ca54b4533e64b539
+      label: true-positive
+      reason: helper oculta una comprobación behavioral
+      reviewer: claude-2026-07-03
+    - rule: assertion-helper
+      module: stdlib
+      package: os_test
+      file: os_test.go
+      line: 1304
+      fingerprint: d0ad5c04b9fd6d05
+      label: true-positive
+      reason: helper oculta una comprobación behavioral
+      reviewer: claude-2026-07-03
+    - rule: assertion-helper
+      module: stdlib
+      package: strings_test
+      file: strings_test.go
+      line: 24
+      fingerprint: dbe854a52ee1f6ba
+      label: true-positive
+      reason: helper oculta una comprobación behavioral
+      reviewer: claude-2026-07-03
+    - rule: assertion-helper
+      module: stdlib
+      package: compress/flate
+      file: deflate_test.go
+      line: 800
+      fingerprint: e763bb4f438759c2
+      label: true-positive
+      reason: helper oculta una comprobación behavioral
+      reviewer: claude-2026-07-03
+    - rule: assertion-helper
+      module: stdlib
+      package: time_test
+      file: sleep_test.go
+      line: 631
+      fingerprint: eec34af59eb7d0f8
+      label: true-positive
+      reason: helper oculta una comprobación behavioral
+      reviewer: claude-2026-07-03
+    - rule: assertion-helper
+      module: stdlib
+      package: net
+      file: tcpconn_keepalive_posix_test.go
+      line: 41
+      fingerprint: f65fe0f43ce8a2b0
+      label: true-positive
+      reason: helper oculta una comprobación behavioral
+      reviewer: claude-2026-07-03
+    - rule: assertion-helper
+      module: stdlib
+      package: net
+      file: mockserver_test.go
+      line: 541
+      fingerprint: f76b22f8c6bf0f2f
+      label: false-positive
+      reason: helper de infraestructura o parser de datos de test
+      reviewer: claude-2026-07-03
+    - rule: assertion-helper
+      module: testigo-usage
+      package: cmd/api/httpapi_test
+      file: auction_e2e_test.go
+      line: 178
+      fingerprint: 1a0b4ca4705389bd
+      label: true-positive
+      reason: helper oculta assertion de status con wantStatus
+      reviewer: claude-2026-07-03
+    - rule: assertion-helper
+      module: testigo-usage
+      package: cmd/api/httpapi_test
+      file: auction_e2e_test.go
+      line: 195
+      fingerprint: 3cae225a4726985b
+      label: true-positive
+      reason: helper oculta assertion de status con wantStatus
+      reviewer: claude-2026-07-03
+    - rule: assertion-helper
+      module: testigo-usage
+      package: cmd/api/httpapi_test
+      file: server_integration_test.go
+      line: 80
+      fingerprint: 791a13d08ad87001
+      label: true-positive
+      reason: helper oculta assertion de status con wantStatus
+      reviewer: claude-2026-07-03
+    - rule: assertion-helper
+      module: testigo-usage
+      package: cmd/api/httpapi_test
+      file: auction_e2e_test.go
+      line: 204
+      fingerprint: c0dde5b402425382
+      label: true-positive
+      reason: helper oculta assertion de status con wantStatus
+      reviewer: claude-2026-07-03
+    - rule: error-string-compare
+      module: calibration-corpus
+      package: pricing_test
+      file: pricing_test.go
+      line: 17
+      fingerprint: 065577a0cbfb62c4
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: error-string-compare
+      module: calibration-corpus
+      package: pricing_test
+      file: pricing_test.go
+      line: 23
+      fingerprint: 8f5b43fc20c588e9
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: error-string-compare
+      module: calibration-corpus
+      package: pricing_test
+      file: pricing_test.go
+      line: 29
+      fingerprint: 9a20820db946f7b8
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: error-string-compare
+      module: stdlib
+      package: bufio_test
+      file: bufio_test.go
+      line: 1684
+      fingerprint: 05e550df29aa086b
+      label: contextual
+      reason: mensaje propio del paquete forma parte del contrato del SUT
+      reviewer: claude-2026-07-03
+    - rule: error-string-compare
+      module: stdlib
+      package: html/template
+      file: escape_test.go
+      line: 1185
+      fingerprint: 065f4e2380788d98
+      label: contextual
+      reason: mensaje propio del paquete forma parte del contrato del SUT
+      reviewer: claude-2026-07-03
+    - rule: error-string-compare
+      module: stdlib
+      package: database/sql
+      file: sql_test.go
+      line: 1038
+      fingerprint: 091f3507e119f374
+      label: contextual
+      reason: mensaje propio del paquete forma parte del contrato del SUT
+      reviewer: claude-2026-07-03
+    - rule: error-string-compare
+      module: stdlib
+      package: bytes_test
+      file: buffer_test.go
+      line: 327
+      fingerprint: 0a9e5b2e71ba037c
+      label: contextual
+      reason: mensaje propio del paquete forma parte del contrato del SUT
+      reviewer: claude-2026-07-03
+    - rule: error-string-compare
+      module: stdlib
+      package: html/template
+      file: exec_test.go
+      line: 1049
+      fingerprint: 0e0ae84d2514a562
+      label: contextual
+      reason: mensaje propio del paquete forma parte del contrato del SUT
+      reviewer: claude-2026-07-03
+    - rule: error-string-compare
+      module: stdlib
+      package: encoding/json
+      file: decode_test.go
+      line: 1471
+      fingerprint: 0f1e41442b9f041f
+      label: true-positive
+      reason: comparación frágil de texto de error externo
+      reviewer: claude-2026-07-03
+    - rule: error-string-compare
+      module: stdlib
+      package: encoding/xml
+      file: xml_test.go
+      line: 920
+      fingerprint: "1871093190224435"
+      label: true-positive
+      reason: comparación frágil de texto de error externo
+      reviewer: claude-2026-07-03
+    - rule: error-string-compare
+      module: stdlib
+      package: html/template
+      file: exec_test.go
+      line: 1342
+      fingerprint: 2db0d423c4373d6f
+      label: true-positive
+      reason: comparación frágil de texto de error externo
+      reviewer: claude-2026-07-03
+    - rule: error-string-compare
+      module: stdlib
+      package: encoding/json
+      file: encode_test.go
+      line: 1377
+      fingerprint: 4acedd3a0266293d
+      label: contextual
+      reason: mensaje propio del paquete forma parte del contrato del SUT
+      reviewer: claude-2026-07-03
+    - rule: error-string-compare
+      module: stdlib
+      package: time_test
+      file: zoneinfo_test.go
+      line: 46
+      fingerprint: 66fc4dcd3a361d19
+      label: contextual
+      reason: mensaje propio del paquete forma parte del contrato del SUT
+      reviewer: claude-2026-07-03
+    - rule: error-string-compare
+      module: stdlib
+      package: time_test
+      file: time_test.go
+      line: 801
+      fingerprint: 73eafe65c1f965bb
+      label: contextual
+      reason: mensaje propio del paquete forma parte del contrato del SUT
+      reviewer: claude-2026-07-03
+    - rule: error-string-compare
+      module: stdlib
+      package: crypto/tls
+      file: tls_test.go
+      line: 2180
+      fingerprint: 79b92fa920484d0a
+      label: true-positive
+      reason: comparación frágil de texto de error externo
+      reviewer: claude-2026-07-03
+    - rule: error-string-compare
+      module: stdlib
+      package: bytes_test
+      file: reader_test.go
+      line: 44
+      fingerprint: 7e75dd83c8d3a9d1
+      label: contextual
+      reason: mensaje propio del paquete forma parte del contrato del SUT
+      reviewer: claude-2026-07-03
+    - rule: error-string-compare
+      module: stdlib
+      package: os/exec_test
+      file: exec_test.go
+      line: 1087
+      fingerprint: 8c4bff79092c0689
+      label: contextual
+      reason: mensaje propio del paquete forma parte del contrato del SUT
+      reviewer: claude-2026-07-03
+    - rule: error-string-compare
+      module: stdlib
+      package: crypto/tls
+      file: handshake_client_test.go
+      line: 2928
+      fingerprint: 8c861121c8c3d937
+      label: true-positive
+      reason: comparación frágil de texto de error externo
+      reviewer: claude-2026-07-03
+    - rule: error-string-compare
+      module: stdlib
+      package: crypto/tls
+      file: handshake_client_test.go
+      line: 2802
+      fingerprint: 92a4ec3d239c2f55
+      label: contextual
+      reason: mensaje propio del paquete forma parte del contrato del SUT
+      reviewer: claude-2026-07-03
+    - rule: error-string-compare
+      module: stdlib
+      package: net/http
+      file: response_test.go
+      line: 927
+      fingerprint: 9b2bc9944441e726
+      label: true-positive
+      reason: comparación frágil de texto de error externo
+      reviewer: claude-2026-07-03
+    - rule: error-string-compare
+      module: stdlib
+      package: encoding/xml
+      file: xml_test.go
+      line: 1176
+      fingerprint: a4eeec0c31290db1
+      label: true-positive
+      reason: comparación frágil de texto de error externo
+      reviewer: claude-2026-07-03
+    - rule: error-string-compare
+      module: stdlib
+      package: time_test
+      file: time_test.go
+      line: 890
+      fingerprint: ab5ca262d82bca28
+      label: true-positive
+      reason: comparación frágil de texto de error externo
+      reviewer: claude-2026-07-03
+    - rule: error-string-compare
+      module: stdlib
+      package: net/smtp
+      file: smtp_test.go
+      line: 957
+      fingerprint: b226038b92a4fdec
+      label: true-positive
+      reason: comparación frágil de texto de error externo
+      reviewer: claude-2026-07-03
+    - rule: error-string-compare
+      module: stdlib
+      package: time_test
+      file: time_test.go
+      line: 823
+      fingerprint: b4825bdbf1ca83f5
+      label: contextual
+      reason: mensaje propio del paquete forma parte del contrato del SUT
+      reviewer: claude-2026-07-03
+    - rule: error-string-compare
+      module: stdlib
+      package: strings_test
+      file: reader_test.go
+      line: 97
+      fingerprint: bb0a366db9d35469
+      label: true-positive
+      reason: comparación frágil de texto de error externo
+      reviewer: claude-2026-07-03
+    - rule: error-string-compare
+      module: stdlib
+      package: fmt_test
+      file: errors_test.go
+      line: 93
+      fingerprint: bcc31155479e1efb
+      label: contextual
+      reason: mensaje propio del paquete forma parte del contrato del SUT
+      reviewer: claude-2026-07-03
+    - rule: error-string-compare
+      module: stdlib
+      package: bytes_test
+      file: reader_test.go
+      line: 96
+      fingerprint: de0cc999af395c11
+      label: true-positive
+      reason: comparación frágil de texto de error externo
+      reviewer: claude-2026-07-03
+    - rule: error-string-compare
+      module: stdlib
+      package: html/template
+      file: clone_test.go
+      line: 196
+      fingerprint: e7ed7b6c90c7c45b
+      label: true-positive
+      reason: comparación frágil de texto de error externo
+      reviewer: claude-2026-07-03
+    - rule: error-string-compare
+      module: stdlib
+      package: html/template
+      file: escape_test.go
+      line: 2162
+      fingerprint: ed5ec3fa967cdfcd
+      label: contextual
+      reason: mensaje propio del paquete forma parte del contrato del SUT
+      reviewer: claude-2026-07-03
+    - rule: error-string-compare
+      module: stdlib
+      package: net/http_test
+      file: transport_test.go
+      line: 5355
+      fingerprint: f70af74bedbc7e03
+      label: true-positive
+      reason: comparación frágil de texto de error externo
+      reviewer: claude-2026-07-03
+    - rule: error-string-compare
+      module: stdlib
+      package: crypto/tls
+      file: conn_test.go
+      line: 321
+      fingerprint: f896727e3ec22135
+      label: contextual
+      reason: mensaje propio del paquete forma parte del contrato del SUT
+      reviewer: claude-2026-07-03
+    - rule: intent-mismatch
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 114
+      fingerprint: 0711bfe22df4a00e
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: intent-mismatch
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 74
+      fingerprint: 0ec39c466a745fc3
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: intent-mismatch
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 164
+      fingerprint: 0ec6bcc31fa4e1f0
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: intent-mismatch
+      module: calibration-corpus
+      package: intents_test
+      file: intents_test.go
+      line: 73
+      fingerprint: 1c7d232a5e196ec9
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: intent-mismatch
+      module: calibration-corpus
+      package: intents_test
+      file: intents_test.go
+      line: 59
+      fingerprint: 1f1f9bb5259ba38d
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: intent-mismatch
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 154
+      fingerprint: 2965cf56b6c4643e
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: intent-mismatch
+      module: calibration-corpus
+      package: intents_test
+      file: intents_integration_test.go
+      line: 25
+      fingerprint: 2b1a1a86d447eff7
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: intent-mismatch
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 44
+      fingerprint: 356f8117e82870a1
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: intent-mismatch
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 182
+      fingerprint: 51b39c8039ac1578
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: intent-mismatch
+      module: calibration-corpus
+      package: intents_test
+      file: intents_test.go
+      line: 101
+      fingerprint: 5efca79fbcfe1d11
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: intent-mismatch
+      module: calibration-corpus
+      package: intents_test
+      file: intents_test.go
+      line: 45
+      fingerprint: 5fda8a4724f9fd65
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: intent-mismatch
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 198
+      fingerprint: 64a518eaf51486ce
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: intent-mismatch
+      module: calibration-corpus
+      package: intents_test
+      file: intents_integration_test.go
+      line: 41
+      fingerprint: 6ad1ae23110e36af
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: intent-mismatch
+      module: calibration-corpus
+      package: intents_test
+      file: intents_test.go
+      line: 115
+      fingerprint: 7a817629a01f4dda
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: intent-mismatch
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 64
+      fingerprint: 7d8fe22e70e13ca8
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: intent-mismatch
+      module: calibration-corpus
+      package: intents_test
+      file: intents_test.go
+      line: 31
+      fingerprint: 8c0d070086b05c42
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: intent-mismatch
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 54
+      fingerprint: 90551f229e47fc8c
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: intent-mismatch
+      module: calibration-corpus
+      package: intents_test
+      file: intents_integration_test.go
+      line: 33
+      fingerprint: 920a0795756edfa0
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: intent-mismatch
+      module: calibration-corpus
+      package: intents_test
+      file: intents_test.go
+      line: 17
+      fingerprint: a7ee7dc90763d0ce
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: intent-mismatch
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 94
+      fingerprint: aa77f896220ea6c6
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: intent-mismatch
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 84
+      fingerprint: aa8f9cb4cadc3131
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: intent-mismatch
+      module: calibration-corpus
+      package: intents_test
+      file: intents_integration_test.go
+      line: 21
+      fingerprint: b05406daf76b6dfa
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: intent-mismatch
+      module: calibration-corpus
+      package: intents_test
+      file: intents_integration_test.go
+      line: 29
+      fingerprint: b154f5ba6157c5b3
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: intent-mismatch
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 24
+      fingerprint: b6c19f95cc5f1000
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: intent-mismatch
+      module: calibration-corpus
+      package: intents_test
+      file: intents_integration_test.go
+      line: 37
+      fingerprint: b819b46a299e3bf2
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: intent-mismatch
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 134
+      fingerprint: bdba1756cb74f285
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: intent-mismatch
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 206
+      fingerprint: be9f0de6d07e336b
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: intent-mismatch
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 104
+      fingerprint: c0991e520f65cef2
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: intent-mismatch
+      module: calibration-corpus
+      package: intents_test
+      file: intents_integration_test.go
+      line: 17
+      fingerprint: c54849d3715d103f
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: intent-mismatch
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 230
+      fingerprint: c781e71975a6a526
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: intent-mismatch
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 190
+      fingerprint: cf85de935bd06481
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: intent-mismatch
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 124
+      fingerprint: d25a7bf2a86774e5
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: intent-mismatch
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 144
+      fingerprint: d6ca06435552b0db
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: intent-mismatch
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 174
+      fingerprint: de233a64f04af0f5
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: intent-mismatch
+      module: calibration-corpus
+      package: intents_test
+      file: intents_integration_test.go
+      line: 13
+      fingerprint: e00be229495aebfe
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: intent-mismatch
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 14
+      fingerprint: e8c51db6bbb884fd
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: intent-mismatch
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 34
+      fingerprint: e95e3de048fdc0c6
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: intent-mismatch
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 214
+      fingerprint: ebb9882b4fa54163
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: intent-mismatch
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 222
+      fingerprint: f3827cef2e362e73
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: intent-mismatch
+      module: calibration-corpus
+      package: intents_test
+      file: intents_test.go
+      line: 87
+      fingerprint: f69eeec07ae58cc0
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: interaction-ratio
+      module: calibration-corpus
+      package: shop_test
+      file: ratio_test.go
+      line: 269
+      fingerprint: 02d2df23c54cc659
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: interaction-ratio
+      module: calibration-corpus
+      package: shop_test
+      file: ratio_test.go
+      line: 118
+      fingerprint: 16e0fd727b36725c
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: interaction-ratio
+      module: calibration-corpus
+      package: shop_test
+      file: ratio_test.go
+      line: 154
+      fingerprint: 2cc0664913f01052
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: interaction-ratio
+      module: calibration-corpus
+      package: shop_test
+      file: ratio_test.go
+      line: 58
+      fingerprint: 3335ce6e612a0226
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: interaction-ratio
+      module: calibration-corpus
+      package: shop_test
+      file: ratio_test.go
+      line: 34
+      fingerprint: 3c121ba787224cf2
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: interaction-ratio
+      module: calibration-corpus
+      package: shop_test
+      file: ratio_test.go
+      line: 243
+      fingerprint: 50d4870c88b3da12
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: interaction-ratio
+      module: calibration-corpus
+      package: shop_test
+      file: ratio_test.go
+      line: 230
+      fingerprint: 560fc2a840211c10
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: interaction-ratio
+      module: calibration-corpus
+      package: shop_test
+      file: ratio_test.go
+      line: 347
+      fingerprint: 5e57751b5f7db7f0
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: interaction-ratio
+      module: calibration-corpus
+      package: shop_test
+      file: ratio_test.go
+      line: 94
+      fingerprint: 6190413fe038eb16
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: interaction-ratio
+      module: calibration-corpus
+      package: shop_test
+      file: ratio_test.go
+      line: 178
+      fingerprint: 8ca896f4f80da4a2
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: interaction-ratio
+      module: calibration-corpus
+      package: shop_test
+      file: ratio_test.go
+      line: 22
+      fingerprint: 9bfd0d439b79ebec
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: interaction-ratio
+      module: calibration-corpus
+      package: shop_test
+      file: ratio_test.go
+      line: 358
+      fingerprint: 9c90b0aec4ba7de0
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: interaction-ratio
+      module: calibration-corpus
+      package: shop_test
+      file: ratio_test.go
+      line: 191
+      fingerprint: a0d32927b3427579
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: interaction-ratio
+      module: calibration-corpus
+      package: shop_test
+      file: ratio_test.go
+      line: 308
+      fingerprint: a92d336647e57b4d
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: interaction-ratio
+      module: calibration-corpus
+      package: shop_test
+      file: ratio_test.go
+      line: 82
+      fingerprint: b31d451e95999f60
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: interaction-ratio
+      module: calibration-corpus
+      package: shop_test
+      file: ratio_test.go
+      line: 70
+      fingerprint: bff02d150a17c64e
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: interaction-ratio
+      module: calibration-corpus
+      package: shop_test
+      file: ratio_test.go
+      line: 142
+      fingerprint: c45af92ca206828d
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: interaction-ratio
+      module: calibration-corpus
+      package: shop_test
+      file: ratio_test.go
+      line: 256
+      fingerprint: c958bcb9d02cf909
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: interaction-ratio
+      module: calibration-corpus
+      package: shop_test
+      file: ratio_test.go
+      line: 282
+      fingerprint: c96ea8324686f09c
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: interaction-ratio
+      module: calibration-corpus
+      package: shop_test
+      file: ratio_test.go
+      line: 204
+      fingerprint: d67363bc9c77f65a
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: interaction-ratio
+      module: calibration-corpus
+      package: shop_test
+      file: ratio_test.go
+      line: 334
+      fingerprint: d83dba6970bec0ec
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: interaction-ratio
+      module: calibration-corpus
+      package: shop_test
+      file: ratio_test.go
+      line: 130
+      fingerprint: d8825229760fc98d
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: interaction-ratio
+      module: calibration-corpus
+      package: shop_test
+      file: ratio_test.go
+      line: 321
+      fingerprint: dd36420f13494ebb
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: interaction-ratio
+      module: calibration-corpus
+      package: shop_test
+      file: ratio_test.go
+      line: 166
+      fingerprint: df1e8bf8f18b14c9
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: interaction-ratio
+      module: calibration-corpus
+      package: shop_test
+      file: ratio_test.go
+      line: 217
+      fingerprint: eb45964e00c60dad
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: interaction-ratio
+      module: calibration-corpus
+      package: shop_test
+      file: ratio_test.go
+      line: 295
+      fingerprint: f241631f7b6072c2
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: interaction-ratio
+      module: calibration-corpus
+      package: shop_test
+      file: ratio_test.go
+      line: 106
+      fingerprint: f6a53b99a8ae72de
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: interaction-ratio
+      module: calibration-corpus
+      package: shop_test
+      file: ratio_test.go
+      line: 46
+      fingerprint: fde5529d0ffe3980
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: interaction-ratio
+      module: stdlib
+      package: bufio_test
+      file: bufio_test.go
+      line: 1232
+      fingerprint: 476adf55f3359ad9
+      label: contextual
+      reason: el conteo de writes es el contrato del buffer
+      reviewer: claude-2026-07-03
+    - rule: interaction-ratio
+      module: stdlib
+      package: net/http_test
+      file: csrf_test.go
+      line: 156
+      fingerprint: 571b4d5ca26b7271
+      label: false-positive
+      reason: ResponseRecorder captura output; no es un spy
+      reviewer: claude-2026-07-03
+    - rule: narrow-large
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 114
+      fingerprint: 001f085db8c4674e
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: narrow-large
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 124
+      fingerprint: 0288b6b31d311b07
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: narrow-large
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 94
+      fingerprint: 06e78f1f22f03080
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: narrow-large
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 206
+      fingerprint: 08417e4c23b9e287
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: narrow-large
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 34
+      fingerprint: 19e2baddbdd35d10
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: narrow-large
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 144
+      fingerprint: 2f83e7099fff220b
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: narrow-large
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 154
+      fingerprint: 323d80d317e79d90
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: narrow-large
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 174
+      fingerprint: 4b54391502c55c42
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: narrow-large
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 54
+      fingerprint: 4c8f4ab30ff40d81
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: narrow-large
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 44
+      fingerprint: 4d24dd593baf629f
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: narrow-large
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 214
+      fingerprint: 5270774c678a2d6e
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: narrow-large
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 222
+      fingerprint: 5d2f84dc9b2320d1
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: narrow-large
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 190
+      fingerprint: 63037ac192298f68
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: narrow-large
+      module: calibration-corpus
+      package: feed_test
+      file: feed_e2e_test.go
+      line: 12
+      fingerprint: 698e1478203c6bbe
+      label: false-positive
+      reason: test declarado e2e; no es un unit test forzado a red
+      reviewer: claude-2026-07-03
+    - rule: narrow-large
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 24
+      fingerprint: b77de212497c21a4
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: narrow-large
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 182
+      fingerprint: bab14fc10959bc38
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: narrow-large
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 14
+      fingerprint: bcb12021d8a3507c
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: narrow-large
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 230
+      fingerprint: c507b59dfb1f10f9
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: narrow-large
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 104
+      fingerprint: c6dcce28541b2341
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: narrow-large
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 74
+      fingerprint: d99778b7f5a93060
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: narrow-large
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 64
+      fingerprint: dc16e8c8e15f8344
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: narrow-large
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 198
+      fingerprint: dd77c2a8a91a49b3
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: narrow-large
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 84
+      fingerprint: e36000017d099662
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: narrow-large
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 164
+      fingerprint: e55a7fa235ef65b7
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: narrow-large
+      module: calibration-corpus
+      package: feed_test
+      file: feed_test.go
+      line: 134
+      fingerprint: e933b5c168ed15ed
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: narrow-large
+      module: stdlib
+      package: net/http_test
+      file: serve_test.go
+      line: 7406
+      fingerprint: 045d3f2aae0e04e4
+      label: contextual
+      reason: loopback opaco o white-box del paquete httptest
+      reviewer: claude-2026-07-03
+    - rule: narrow-large
+      module: stdlib
+      package: net/smtp
+      file: smtp_test.go
+      line: 621
+      fingerprint: 2edeaac6ebd10731
+      label: contextual
+      reason: loopback opaco o white-box del paquete httptest
+      reviewer: claude-2026-07-03
+    - rule: narrow-large
+      module: stdlib
+      package: net/http/httptest
+      file: server_test.go
+      line: 210
+      fingerprint: 38f50c93e6c5adbb
+      label: contextual
+      reason: loopback opaco o white-box del paquete httptest
+      reviewer: claude-2026-07-03
+    - rule: narrow-large
+      module: stdlib
+      package: net/http_test
+      file: transport_test.go
+      line: 1553
+      fingerprint: 7ac104ad5ae42eac
+      label: contextual
+      reason: loopback opaco o white-box del paquete httptest
+      reviewer: claude-2026-07-03
+    - rule: narrow-large
+      module: stdlib
+      package: net/http_test
+      file: transport_test.go
+      line: 1447
+      fingerprint: b6aed25904ab1f31
+      label: contextual
+      reason: loopback opaco o white-box del paquete httptest
+      reviewer: claude-2026-07-03
+    - rule: narrow-large
+      module: stdlib
+      package: net/http/httptest
+      file: server_test.go
+      line: 271
+      fingerprint: f8a4a52f8d5b1abc
+      label: contextual
+      reason: loopback opaco o white-box del paquete httptest
+      reviewer: claude-2026-07-03
+    - rule: phantom-skip
+      module: calibration-corpus
+      package: warehouse_test
+      file: warehouse_test.go
+      line: 32
+      fingerprint: 50fe95ecaea272aa
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: phantom-skip
+      module: calibration-corpus
+      package: warehouse_test
+      file: warehouse_test.go
+      line: 24
+      fingerprint: 660d3f43f8d1612f
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: phantom-skip
+      module: calibration-corpus
+      package: warehouse_test
+      file: warehouse_test.go
+      line: 41
+      fingerprint: 95b4471ba347d1cb
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: phantom-skip
+      module: calibration-corpus
+      package: warehouse_test
+      file: warehouse_test.go
+      line: 50
+      fingerprint: ea7764e9fb87c405
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-03
+    - rule: phantom-skip
+      module: stdlib
+      package: os/exec_test
+      file: exec_test.go
+      line: 297
+      fingerprint: 002df8743dd51bc9
+      label: contextual
+      reason: guard de plataforma, capacidad, short mode o entorno
+      reviewer: claude-2026-07-03
+    - rule: phantom-skip
+      module: stdlib
+      package: os/exec_test
+      file: exec_test.go
+      line: 659
+      fingerprint: 00d142451601ff17
+      label: contextual
+      reason: guard de plataforma, capacidad, short mode o entorno
+      reviewer: claude-2026-07-03
+    - rule: phantom-skip
+      module: stdlib
+      package: path/filepath_test
+      file: path_test.go
+      line: 1328
+      fingerprint: 014bbcfd1c48f18a
+      label: contextual
+      reason: guard de plataforma, capacidad, short mode o entorno
+      reviewer: claude-2026-07-03
+    - rule: phantom-skip
+      module: stdlib
+      package: net/http_test
+      file: serve_test.go
+      line: 2996
+      fingerprint: 038bbae4ccf62894
+      label: contextual
+      reason: guard de plataforma, capacidad, short mode o entorno
+      reviewer: claude-2026-07-03
+    - rule: phantom-skip
+      module: stdlib
+      package: net/smtp
+      file: smtp_test.go
+      line: 981
+      fingerprint: 03bc037cb4d76a88
+      label: contextual
+      reason: guard de plataforma, capacidad, short mode o entorno
+      reviewer: claude-2026-07-03
+    - rule: phantom-skip
+      module: stdlib
+      package: net
+      file: lookup_test.go
+      line: 1261
+      fingerprint: 03bfb1e1aa6f9161
+      label: contextual
+      reason: guard de plataforma, capacidad, short mode o entorno
+      reviewer: claude-2026-07-03
+    - rule: phantom-skip
+      module: stdlib
+      package: os_test
+      file: stat_test.go
+      line: 232
+      fingerprint: 045ebf69a68c4fbe
+      label: contextual
+      reason: guard de plataforma, capacidad, short mode o entorno
+      reviewer: claude-2026-07-03
+    - rule: phantom-skip
+      module: stdlib
+      package: net/http_test
+      file: transport_test.go
+      line: 4770
+      fingerprint: 04ac843b62cb54b5
+      label: contextual
+      reason: guard de plataforma, capacidad, short mode o entorno
+      reviewer: claude-2026-07-03
+    - rule: phantom-skip
+      module: stdlib
+      package: net/http_test
+      file: transport_test.go
+      line: 4783
+      fingerprint: 05789affb4e65274
+      label: contextual
+      reason: guard de plataforma, capacidad, short mode o entorno
+      reviewer: claude-2026-07-03
+    - rule: phantom-skip
+      module: stdlib
+      package: net
+      file: lookup_test.go
+      line: 74
+      fingerprint: 0601e1a22eebb6ec
+      label: contextual
+      reason: guard de plataforma, capacidad, short mode o entorno
+      reviewer: claude-2026-07-03
+    - rule: phantom-skip
+      module: stdlib
+      package: net
+      file: lookup_test.go
+      line: 437
+      fingerprint: 0646788d32a7c8db
+      label: contextual
+      reason: guard de plataforma, capacidad, short mode o entorno
+      reviewer: claude-2026-07-03
+    - rule: phantom-skip
+      module: stdlib
+      package: net/http_test
+      file: transport_test.go
+      line: 4928
+      fingerprint: 095620f6e9a886c5
+      label: contextual
+      reason: guard de plataforma, capacidad, short mode o entorno
+      reviewer: claude-2026-07-03
+    - rule: phantom-skip
+      module: stdlib
+      package: net
+      file: server_test.go
+      line: 254
+      fingerprint: 098ad28a58601ec8
+      label: contextual
+      reason: guard de plataforma, capacidad, short mode o entorno
+      reviewer: claude-2026-07-03
+    - rule: phantom-skip
+      module: stdlib
+      package: os/signal_test
+      file: signal_cgo_test.go
+      line: 42
+      fingerprint: 0ab24106dfd18d55
+      label: contextual
+      reason: guard de plataforma, capacidad, short mode o entorno
+      reviewer: claude-2026-07-03
+    - rule: phantom-skip
+      module: stdlib
+      package: os/exec_test
+      file: exec_test.go
+      line: 569
+      fingerprint: 0b88e56ed140cb2b
+      label: contextual
+      reason: guard de plataforma, capacidad, short mode o entorno
+      reviewer: claude-2026-07-03
+    - rule: phantom-skip
+      module: stdlib
+      package: os_test
+      file: os_test.go
+      line: 2304
+      fingerprint: 0b9e4c5e204230fa
+      label: contextual
+      reason: guard de plataforma, capacidad, short mode o entorno
+      reviewer: claude-2026-07-03
+    - rule: phantom-skip
+      module: stdlib
+      package: net
+      file: udpsock_test.go
+      line: 288
+      fingerprint: 0bc8f00a57ac3fcc
+      label: contextual
+      reason: guard de plataforma, capacidad, short mode o entorno
+      reviewer: claude-2026-07-03
+    - rule: phantom-skip
+      module: stdlib
+      package: bufio_test
+      file: net_test.go
+      line: 22
+      fingerprint: 0cc33eec3a517118
+      label: contextual
+      reason: guard de plataforma, capacidad, short mode o entorno
+      reviewer: claude-2026-07-03
+    - rule: phantom-skip
+      module: stdlib
+      package: testing_test
+      file: panic_test.go
+      line: 158
+      fingerprint: 0f189436f067b8ee
+      label: contextual
+      reason: guard de plataforma, capacidad, short mode o entorno
+      reviewer: claude-2026-07-03
+    - rule: phantom-skip
+      module: stdlib
+      package: testing_test
+      file: testing_test.go
+      line: 489
+      fingerprint: 0fbf4062ab863911
+      label: contextual
+      reason: guard de plataforma, capacidad, short mode o entorno
+      reviewer: claude-2026-07-03
+    - rule: phantom-skip
+      module: stdlib
+      package: sync_test
+      file: map_test.go
+      line: 299
+      fingerprint: 0fca9d4aae896012
+      label: contextual
+      reason: guard de plataforma, capacidad, short mode o entorno
+      reviewer: claude-2026-07-03
+    - rule: phantom-skip
+      module: stdlib
+      package: crypto/tls
+      file: handshake_client_test.go
+      line: 1327
+      fingerprint: 1022ac0832ffce35
+      label: contextual
+      reason: guard de plataforma, capacidad, short mode o entorno
+      reviewer: claude-2026-07-03
+    - rule: phantom-skip
+      module: stdlib
+      package: crypto/tls
+      file: handshake_client_test.go
+      line: 1441
+      fingerprint: 107008e08ab9cc68
+      label: contextual
+      reason: guard de plataforma, capacidad, short mode o entorno
+      reviewer: claude-2026-07-03
+    - rule: phantom-skip
+      module: stdlib
+      package: net/http_test
+      file: clientserver_test.go
+      line: 460
+      fingerprint: 12b6fad48c4e076a
+      label: contextual
+      reason: guard de plataforma, capacidad, short mode o entorno
+      reviewer: claude-2026-07-03
+    - rule: phantom-skip
+      module: stdlib
+      package: crypto/tls
+      file: handshake_client_test.go
+      line: 674
+      fingerprint: 140ad6ef0959419a
+      label: contextual
+      reason: guard de plataforma, capacidad, short mode o entorno
+      reviewer: claude-2026-07-03
+    - rule: phantom-skip
+      module: testigo-usage
+      package: cmd/api/httpapi_test
+      file: server_integration_test.go
+      line: 29
+      fingerprint: 6310c95268b6b8d2
+      label: true-positive
+      reason: skip por contenedor Postgres
+      reviewer: claude-2026-07-03
+    - rule: phantom-skip
+      module: testigo-usage
+      package: internal/storage/postgres_test
+      file: repositories_integration_test.go
+      line: 127
+      fingerprint: ac9a403a59f0a737
+      label: true-positive
+      reason: skip por contenedor Postgres
+      reviewer: claude-2026-07-03
+    - rule: phantom-skip
+      module: testigo-usage
+      package: cmd/api/httpapi_test
+      file: auction_e2e_test.go
+      line: 127
+      fingerprint: f5b442a9e609252b
+      label: true-positive
+      reason: skip por contenedor Postgres
+      reviewer: claude-2026-07-03
+    - rule: sleep-in-test
+      module: calibration-corpus
+      package: retry_test
+      file: retry_test.go
+      line: 29
+      fingerprint: 4c6b6aaa8108cf3d
+      label: true-positive
+      reason: time.Sleep directo en el test
+      reviewer: claude-2026-07-03
+    - rule: sleep-in-test
+      module: calibration-corpus
+      package: retry_test
+      file: retry_test.go
+      line: 44
+      fingerprint: 568cff36cdde9cf4
+      label: contextual
+      reason: sleep alcanzado vía SUT retry.Do
+      reviewer: claude-2026-07-03
+    - rule: sleep-in-test
+      module: calibration-corpus
+      package: retry_test
+      file: retry_test.go
+      line: 36
+      fingerprint: 82d5dbc5918f46c8
+      label: true-positive
+      reason: time.Sleep directo en el test
+      reviewer: claude-2026-07-03
+    - rule: sleep-in-test
+      module: calibration-corpus
+      package: retry_test
+      file: retry_test.go
+      line: 14
+      fingerprint: cedf3fc5860862d0
+      label: true-positive
+      reason: time.Sleep directo en el test
+      reviewer: claude-2026-07-03
+    - rule: sleep-in-test
+      module: stdlib
+      package: net
+      file: timeout_test.go
+      line: 184
+      fingerprint: 011b60046dd99048
+      label: contextual
+      reason: latencia, deadline o Sleep son parte del SUT
+      reviewer: claude-2026-07-03
+    - rule: sleep-in-test
+      module: stdlib
+      package: os/signal
+      file: signal_test.go
+      line: 747
+      fingerprint: 1577d8be798c3e09
+      label: true-positive
+      reason: espera temporal directa y evitable en el test
+      reviewer: claude-2026-07-03
+    - rule: sleep-in-test
+      module: stdlib
+      package: net
+      file: dial_test.go
+      line: 235
+      fingerprint: 171c009362bcea61
+      label: contextual
+      reason: latencia, deadline o Sleep son parte del SUT
+      reviewer: claude-2026-07-03
+    - rule: sleep-in-test
+      module: stdlib
+      package: net
+      file: dnsclient_unix_test.go
+      line: 1757
+      fingerprint: 18d1e402a2caa9aa
+      label: contextual
+      reason: latencia, deadline o Sleep son parte del SUT
+      reviewer: claude-2026-07-03
+    - rule: sleep-in-test
+      module: stdlib
+      package: net
+      file: interface_unix_test.go
+      line: 45
+      fingerprint: 2ccad237f1bffa56
+      label: true-positive
+      reason: espera temporal directa y evitable en el test
+      reviewer: claude-2026-07-03
+    - rule: sleep-in-test
+      module: stdlib
+      package: time_test
+      file: tick_test.go
+      line: 15
+      fingerprint: 32b357b6e9bfa270
+      label: contextual
+      reason: latencia, deadline o Sleep son parte del SUT
+      reviewer: claude-2026-07-03
+    - rule: sleep-in-test
+      module: stdlib
+      package: net
+      file: dnsclient_unix_test.go
+      line: 553
+      fingerprint: 32d105e38dd1c5b8
+      label: contextual
+      reason: latencia, deadline o Sleep son parte del SUT
+      reviewer: claude-2026-07-03
+    - rule: sleep-in-test
+      module: stdlib
+      package: io_test
+      file: pipe_test.go
+      line: 351
+      fingerprint: 3607132c9bc0bd9d
+      label: true-positive
+      reason: espera temporal directa y evitable en el test
+      reviewer: claude-2026-07-03
+    - rule: sleep-in-test
+      module: stdlib
+      package: net
+      file: lookup_test.go
+      line: 169
+      fingerprint: 37ab5d96538380af
+      label: contextual
+      reason: latencia, deadline o Sleep son parte del SUT
+      reviewer: claude-2026-07-03
+    - rule: sleep-in-test
+      module: stdlib
+      package: net
+      file: sendfile_test.go
+      line: 296
+      fingerprint: 39ac3db2a2b236f4
+      label: true-positive
+      reason: espera temporal directa y evitable en el test
+      reviewer: claude-2026-07-03
+    - rule: sleep-in-test
+      module: stdlib
+      package: time_test
+      file: sleep_test.go
+      line: 488
+      fingerprint: 3aca8e10d690f845
+      label: contextual
+      reason: latencia, deadline o Sleep son parte del SUT
+      reviewer: claude-2026-07-03
+    - rule: sleep-in-test
+      module: stdlib
+      package: net
+      file: lookup_test.go
+      line: 876
+      fingerprint: 40c54babf0ba5556
+      label: true-positive
+      reason: espera temporal directa y evitable en el test
+      reviewer: claude-2026-07-03
+    - rule: sleep-in-test
+      module: stdlib
+      package: database/sql
+      file: sql_test.go
+      line: 625
+      fingerprint: 503a1b269385a168
+      label: true-positive
+      reason: espera temporal directa y evitable en el test
+      reviewer: claude-2026-07-03
+    - rule: sleep-in-test
+      module: stdlib
+      package: net
+      file: interface_unix_test.go
+      line: 180
+      fingerprint: 5fcf16a29fa1e4fb
+      label: true-positive
+      reason: espera temporal directa y evitable en el test
+      reviewer: claude-2026-07-03
+    - rule: sleep-in-test
+      module: stdlib
+      package: net
+      file: net_test.go
+      line: 87
+      fingerprint: 780325f0cb87eb4d
+      label: true-positive
+      reason: espera temporal directa y evitable en el test
+      reviewer: claude-2026-07-03
+    - rule: sleep-in-test
+      module: stdlib
+      package: os_test
+      file: root_test.go
+      line: 1763
+      fingerprint: 793e4a59f448f3f1
+      label: true-positive
+      reason: espera temporal directa y evitable en el test
+      reviewer: claude-2026-07-03
+    - rule: sleep-in-test
+      module: stdlib
+      package: os/exec_test
+      file: exec_test.go
+      line: 1325
+      fingerprint: 7c7a4700ee92da4a
+      label: contextual
+      reason: latencia, deadline o Sleep son parte del SUT
+      reviewer: claude-2026-07-03
+    - rule: sleep-in-test
+      module: stdlib
+      package: net
+      file: timeout_test.go
+      line: 453
+      fingerprint: 8eabaef96accbdf4
+      label: contextual
+      reason: latencia, deadline o Sleep son parte del SUT
+      reviewer: claude-2026-07-03
+    - rule: sleep-in-test
+      module: stdlib
+      package: os_test
+      file: pipe_test.go
+      line: 435
+      fingerprint: a0932e59f9bec729
+      label: true-positive
+      reason: espera temporal directa y evitable en el test
+      reviewer: claude-2026-07-03
+    - rule: sleep-in-test
+      module: stdlib
+      package: time_test
+      file: sleep_test.go
+      line: 75
+      fingerprint: ab963b118e8359eb
+      label: contextual
+      reason: latencia, deadline o Sleep son parte del SUT
+      reviewer: claude-2026-07-03
+    - rule: sleep-in-test
+      module: stdlib
+      package: os/exec_test
+      file: exec_test.go
+      line: 954
+      fingerprint: ac618e8da66b0c32
+      label: true-positive
+      reason: espera temporal directa y evitable en el test
+      reviewer: claude-2026-07-03
+    - rule: sleep-in-test
+      module: stdlib
+      package: net
+      file: net_test.go
+      line: 494
+      fingerprint: b34a23ed68f7d7b9
+      label: true-positive
+      reason: espera temporal directa y evitable en el test
+      reviewer: claude-2026-07-03
+    - rule: sleep-in-test
+      module: stdlib
+      package: time_test
+      file: mono_test.go
+      line: 61
+      fingerprint: c57e9dbbd36cd228
+      label: contextual
+      reason: latencia, deadline o Sleep son parte del SUT
+      reviewer: claude-2026-07-03
+    - rule: sleep-in-test
+      module: stdlib
+      package: database/sql
+      file: sql_test.go
+      line: 4510
+      fingerprint: c9dc93e282fdef5e
+      label: true-positive
+      reason: espera temporal directa y evitable en el test
+      reviewer: claude-2026-07-03
+    - rule: sleep-in-test
+      module: stdlib
+      package: net
+      file: timeout_test.go
+      line: 637
+      fingerprint: d93aaf10592d4777
+      label: contextual
+      reason: latencia, deadline o Sleep son parte del SUT
+      reviewer: claude-2026-07-03
+    - rule: sleep-in-test
+      module: stdlib
+      package: time_test
+      file: sleep_test.go
+      line: 112
+      fingerprint: f253b07b395b5e03
+      label: contextual
+      reason: latencia, deadline o Sleep son parte del SUT
+      reviewer: claude-2026-07-03
+    - rule: oversized-setup
+      module: stdlib
+      package: encoding/asn1
+      file: asn1_test.go
+      line: 1189
+      fingerprint: af4a9279b22151c8
+      label: true-positive
+      reason: "long fixture/data construction genuinely precedes the first identified SUT call"
+      reviewer: claude-2026-07-04
+    - rule: oversized-setup
+      module: stdlib
+      package: encoding/binary
+      file: binary_test.go
+      line: 541
+      fingerprint: 159c6d10568fc887
+      label: true-positive
+      reason: "long fixture/data construction genuinely precedes the first identified SUT call"
+      reviewer: claude-2026-07-04
+    - rule: oversized-setup
+      module: stdlib
+      package: encoding/gob
+      file: encoder_test.go
+      line: 698
+      fingerprint: 4f7f46e2fb9acb21
+      label: true-positive
+      reason: "long fixture/data construction genuinely precedes the first identified SUT call"
+      reviewer: claude-2026-07-04
+    - rule: oversized-setup
+      module: stdlib
+      package: encoding/json
+      file: stream_test.go
+      line: 493
+      fingerprint: 1ada453a3e19f556
+      label: true-positive
+      reason: "long fixture/data construction genuinely precedes the first identified SUT call"
+      reviewer: claude-2026-07-04
+    - rule: oversized-setup
+      module: stdlib
+      package: encoding/json
+      file: encode_test.go
+      line: 52
+      fingerprint: 713d471004bde71f
+      label: true-positive
+      reason: "long fixture/data construction genuinely precedes the first identified SUT call"
+      reviewer: claude-2026-07-04
+    - rule: oversized-setup
+      module: stdlib
+      package: encoding/json
+      file: encode_test.go
+      line: 135
+      fingerprint: d33b4948e2f3d895
+      label: true-positive
+      reason: "long fixture/data construction genuinely precedes the first identified SUT call"
+      reviewer: claude-2026-07-04
+    - rule: oversized-setup
+      module: stdlib
+      package: encoding/json
+      file: encode_test.go
+      line: 486
+      fingerprint: 1112ef5b58df1eda
+      label: true-positive
+      reason: "long fixture/data construction genuinely precedes the first identified SUT call"
+      reviewer: claude-2026-07-04
+    - rule: oversized-setup
+      module: stdlib
+      package: encoding/xml
+      file: xml_test.go
+      line: 505
+      fingerprint: 9103a75b1d70cf33
+      label: true-positive
+      reason: "long fixture/data construction genuinely precedes the first identified SUT call"
+      reviewer: claude-2026-07-04
+    - rule: oversized-setup
+      module: stdlib
+      package: net
+      file: net_test.go
+      line: 298
+      fingerprint: 309ad9d70652541f
+      label: true-positive
+      reason: "long fixture/data construction genuinely precedes the first identified SUT call"
+      reviewer: claude-2026-07-04
+    - rule: oversized-setup
+      module: stdlib
+      package: net
+      file: conf_test.go
+      line: 45
+      fingerprint: ba2ee6f700af6ef7
+      label: false-positive
+      reason: "table literal entries call nssStr, a net-package-internal parser, to build fixture data, so the first attributed SUT call sits inside the table itself, before the dispatch loop"
+      reviewer: claude-2026-07-04
+    - rule: oversized-setup
+      module: stdlib
+      package: net
+      file: dnsclient_unix_test.go
+      line: 1679
+      fingerprint: ca5ed48f4439068d
+      label: true-positive
+      reason: "long fixture/data construction genuinely precedes the first identified SUT call"
+      reviewer: claude-2026-07-04
+    - rule: oversized-setup
+      module: stdlib
+      package: net
+      file: lookup_test.go
+      line: 1325
+      fingerprint: ec9d22e272ef0162
+      label: true-positive
+      reason: "long fixture/data construction genuinely precedes the first identified SUT call"
+      reviewer: claude-2026-07-04
+    - rule: oversized-setup
+      module: stdlib
+      package: net
+      file: dnsclient_unix_test.go
+      line: 1829
+      fingerprint: cd8b048835c902d5
+      label: true-positive
+      reason: "long fixture/data construction genuinely precedes the first identified SUT call"
+      reviewer: claude-2026-07-04
+    - rule: oversized-setup
+      module: stdlib
+      package: net
+      file: iprawsock_test.go
+      line: 130
+      fingerprint: 0bf35e07d0479214
+      label: true-positive
+      reason: "long fixture/data construction genuinely precedes the first identified SUT call"
+      reviewer: claude-2026-07-04
+    - rule: oversized-setup
+      module: stdlib
+      package: net
+      file: dnsclient_unix_test.go
+      line: 553
+      fingerprint: ee63443be8242622
+      label: true-positive
+      reason: "long fixture/data construction genuinely precedes the first identified SUT call"
+      reviewer: claude-2026-07-04
+    - rule: oversized-setup
+      module: stdlib
+      package: net
+      file: lookup_test.go
+      line: 1092
+      fingerprint: 3bdfc6bc19d8622e
+      label: true-positive
+      reason: "long fixture/data construction genuinely precedes the first identified SUT call"
+      reviewer: claude-2026-07-04
+    - rule: oversized-setup
+      module: stdlib
+      package: net
+      file: dnsclient_unix_test.go
+      line: 1903
+      fingerprint: 72260124f08cb308
+      label: true-positive
+      reason: "long fixture/data construction genuinely precedes the first identified SUT call"
+      reviewer: claude-2026-07-04
+    - rule: oversized-setup
+      module: stdlib
+      package: net
+      file: dnsclient_unix_test.go
+      line: 2327
+      fingerprint: 25dab7f9dedcf2c7
+      label: true-positive
+      reason: "long fixture/data construction genuinely precedes the first identified SUT call"
+      reviewer: claude-2026-07-04
+    - rule: oversized-setup
+      module: stdlib
+      package: net
+      file: dnsclient_unix_test.go
+      line: 1703
+      fingerprint: 570f3e82f342993f
+      label: true-positive
+      reason: "long fixture/data construction genuinely precedes the first identified SUT call"
+      reviewer: claude-2026-07-04
+    - rule: oversized-setup
+      module: stdlib
+      package: net/http
+      file: requestwrite_test.go
+      line: 667
+      fingerprint: 45d461a6219f6d49
+      label: true-positive
+      reason: "long fixture/data construction genuinely precedes the first identified SUT call"
+      reviewer: claude-2026-07-04
+    - rule: oversized-setup
+      module: stdlib
+      package: net/http/cgi
+      file: host_test.go
+      line: 103
+      fingerprint: 60abbd9a9cad800c
+      label: true-positive
+      reason: "long fixture/data construction genuinely precedes the first identified SUT call"
+      reviewer: claude-2026-07-04
+    - rule: oversized-setup
+      module: stdlib
+      package: net/http/cgi
+      file: host_test.go
+      line: 138
+      fingerprint: b3d8eda0333c1b0f
+      label: true-positive
+      reason: "long fixture/data construction genuinely precedes the first identified SUT call"
+      reviewer: claude-2026-07-04
+    - rule: oversized-setup
+      module: stdlib
+      package: net/http/cgi
+      file: host_test.go
+      line: 457
+      fingerprint: 2a9abb65d8c98ba2
+      label: true-positive
+      reason: "long fixture/data construction genuinely precedes the first identified SUT call"
+      reviewer: claude-2026-07-04
+    - rule: oversized-setup
+      module: stdlib
+      package: net/http/httptrace
+      file: trace_test.go
+      line: 39
+      fingerprint: c7fd7c9d20e94abb
+      label: false-positive
+      reason: "table-driven test whose case table should be excluded from setup counting; a nested closure field in the table literal defeats the := table-bound heuristic"
+      reviewer: claude-2026-07-04
+    - rule: oversized-setup
+      module: stdlib
+      package: net/http/httputil
+      file: reverseproxy_test.go
+      line: 1142
+      fingerprint: 3b1112d41f5cb250
+      label: true-positive
+      reason: "long fixture/data construction genuinely precedes the first identified SUT call"
+      reviewer: claude-2026-07-04
+    - rule: oversized-setup
+      module: stdlib
+      package: net/http/httputil
+      file: reverseproxy_test.go
+      line: 582
+      fingerprint: 23958f0d331d7819
+      label: true-positive
+      reason: "long fixture/data construction genuinely precedes the first identified SUT call"
+      reviewer: claude-2026-07-04
+    - rule: oversized-setup
+      module: stdlib
+      package: net/http/httputil
+      file: reverseproxy_test.go
+      line: 720
+      fingerprint: 80131dec6ca5eef1
+      label: true-positive
+      reason: "long fixture/data construction genuinely precedes the first identified SUT call"
+      reviewer: claude-2026-07-04
+    - rule: oversized-setup
+      module: stdlib
+      package: net/http/httputil
+      file: reverseproxy_test.go
+      line: 245
+      fingerprint: 21c056ffe7f46405
+      label: true-positive
+      reason: "long fixture/data construction genuinely precedes the first identified SUT call"
+      reviewer: claude-2026-07-04
+    - rule: oversized-setup
+      module: stdlib
+      package: net/http/httputil
+      file: reverseproxy_test.go
+      line: 1704
+      fingerprint: f084fba716e2a3c3
+      label: true-positive
+      reason: "long fixture/data construction genuinely precedes the first identified SUT call"
+      reviewer: claude-2026-07-04
+    - rule: oversized-setup
+      module: stdlib
+      package: net/http/httputil
+      file: reverseproxy_test.go
+      line: 303
+      fingerprint: f930b980b3c5332b
+      label: true-positive
+      reason: "long fixture/data construction genuinely precedes the first identified SUT call"
+      reviewer: claude-2026-07-04
+    - rule: oversized-setup
+      module: stdlib
+      package: net/http_test
+      file: serve_test.go
+      line: 4810
+      fingerprint: 20ac791f5b6f69ef
+      label: true-positive
+      reason: "long fixture/data construction genuinely precedes the first identified SUT call"
+      reviewer: claude-2026-07-04
+    - rule: oversized-setup
+      module: stdlib
+      package: net/http_test
+      file: fs_test.go
+      line: 1302
+      fingerprint: 765d36f7320cc335
+      label: true-positive
+      reason: "long fixture/data construction genuinely precedes the first identified SUT call"
+      reviewer: claude-2026-07-04
+    - rule: oversized-setup
+      module: stdlib
+      package: net/http_test
+      file: transport_test.go
+      line: 5894
+      fingerprint: 755a3870a673779e
+      label: true-positive
+      reason: "long fixture/data construction genuinely precedes the first identified SUT call"
+      reviewer: claude-2026-07-04
+    - rule: oversized-setup
+      module: stdlib
+      package: net/http_test
+      file: fs_test.go
+      line: 1666
+      fingerprint: 496a9578a0d67ffe
+      label: false-positive
+      reason: "most of the counted lines are an explanatory doc comment, not fixture code; the real setup is four short lines"
+      reviewer: claude-2026-07-04
+    - rule: oversized-setup
+      module: stdlib
+      package: net/http_test
+      file: transport_test.go
+      line: 6465
+      fingerprint: 998bf7b435f44f18
+      label: true-positive
+      reason: "long fixture/data construction genuinely precedes the first identified SUT call"
+      reviewer: claude-2026-07-04
+    - rule: oversized-setup
+      module: stdlib
+      package: net/http_test
+      file: transport_test.go
+      line: 7200
+      fingerprint: 7ef5f7db0e287b9f
+      label: true-positive
+      reason: "long fixture/data construction genuinely precedes the first identified SUT call"
+      reviewer: claude-2026-07-04
+    - rule: oversized-setup
+      module: stdlib
+      package: net/http_test
+      file: transport_test.go
+      line: 3552
+      fingerprint: 4f8324f5c605eadd
+      label: true-positive
+      reason: "long fixture/data construction genuinely precedes the first identified SUT call"
+      reviewer: claude-2026-07-04
+    - rule: oversized-setup
+      module: stdlib
+      package: net/netip_test
+      file: netip_test.go
+      line: 2064
+      fingerprint: 2a1197f538803f32
+      label: false-positive
+      reason: "table literal entries call real net/netip constructors (PrefixFrom/AddrFrom16) to build fixture data, so the first attributed SUT call sits inside the table itself, before the dispatch loop"
+      reviewer: claude-2026-07-04
+    - rule: oversized-setup
+      module: stdlib
+      package: net/smtp
+      file: smtp_test.go
+      line: 621
+      fingerprint: 109f4bd8791f147b
+      label: true-positive
+      reason: "long fixture/data construction genuinely precedes the first identified SUT call"
+      reviewer: claude-2026-07-04
+    - rule: oversized-setup
+      module: stdlib
+      package: net/smtp
+      file: smtp_test.go
+      line: 883
+      fingerprint: c227854cc7e8f5d5
+      label: true-positive
+      reason: "long fixture/data construction genuinely precedes the first identified SUT call"
+      reviewer: claude-2026-07-04
+    - rule: oversized-setup
+      module: stdlib
+      package: strings_test
+      file: compare_test.go
+      line: 60
+      fingerprint: b8210e4eba6cd7ac
+      label: true-positive
+      reason: "long fixture/data construction genuinely precedes the first identified SUT call"
+      reviewer: claude-2026-07-04
+    - rule: oversized-setup
+      module: stdlib
+      package: strings_test
+      file: strings_test.go
+      line: 306
+      fingerprint: 5f75335ed90a0b94
+      label: true-positive
+      reason: "long fixture/data construction genuinely precedes the first identified SUT call"
+      reviewer: claude-2026-07-04
+    - rule: oversized-setup
+      module: stdlib
+      package: strings_test
+      file: replace_test.go
+      line: 43
+      fingerprint: a24c8f0ca25eb248
+      label: true-positive
+      reason: "long fixture/data construction genuinely precedes the first identified SUT call"
+      reviewer: claude-2026-07-04
+    - rule: oversized-setup
+      module: stdlib
+      package: time_test
+      file: tick_test.go
+      line: 15
+      fingerprint: 97f28422fd380712
+      label: true-positive
+      reason: "long fixture/data construction genuinely precedes the first identified SUT call"
+      reviewer: claude-2026-07-04
+    - rule: oversized-setup
+      module: calibration-corpus
+      package: shop_test
+      file: setup_test.go
+      line: 14
+      fingerprint: 33ee92e38b4dd02e
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-04
+    - rule: deepequal-assert
+      module: stdlib
+      package: encoding/asn1
+      file: asn1_test.go
+      line: 243
+      fingerprint: 6e8337caa769fca3
+      label: true-positive
+      reason: "reflect.DeepEqual directly gates the test's failure call"
+      reviewer: claude-2026-07-04
+    - rule: deepequal-assert
+      module: stdlib
+      package: encoding/asn1
+      file: asn1_test.go
+      line: 512
+      fingerprint: a14573cac1cced8d
+      label: true-positive
+      reason: "reflect.DeepEqual directly gates the test's failure call"
+      reviewer: claude-2026-07-04
+    - rule: deepequal-assert
+      module: stdlib
+      package: encoding/asn1
+      file: marshal_test.go
+      line: 278
+      fingerprint: 1eb70a000d100d0f
+      label: true-positive
+      reason: "reflect.DeepEqual directly gates the test's failure call"
+      reviewer: claude-2026-07-04
+    - rule: deepequal-assert
+      module: stdlib
+      package: encoding/base64
+      file: base64_test.go
+      line: 504
+      fingerprint: 8905cf37f52430ae
+      label: true-positive
+      reason: "reflect.DeepEqual directly gates the test's failure call"
+      reviewer: claude-2026-07-04
+    - rule: deepequal-assert
+      module: stdlib
+      package: encoding/gob
+      file: encoder_test.go
+      line: 22
+      fingerprint: 8f0465ea96ca76e4
+      label: true-positive
+      reason: "reflect.DeepEqual directly gates the test's failure call"
+      reviewer: claude-2026-07-04
+    - rule: deepequal-assert
+      module: stdlib
+      package: encoding/gob
+      file: encoder_test.go
+      line: 880
+      fingerprint: 5318f648b9b99c43
+      label: true-positive
+      reason: "reflect.DeepEqual directly gates the test's failure call"
+      reviewer: claude-2026-07-04
+    - rule: deepequal-assert
+      module: stdlib
+      package: encoding/json
+      file: decode_test.go
+      line: 2013
+      fingerprint: 62d4f9d7ef831dc1
+      label: true-positive
+      reason: "reflect.DeepEqual directly gates the test's failure call"
+      reviewer: claude-2026-07-04
+    - rule: deepequal-assert
+      module: stdlib
+      package: encoding/json
+      file: decode_test.go
+      line: 2606
+      fingerprint: 675e17b092b04231
+      label: true-positive
+      reason: "reflect.DeepEqual directly gates the test's failure call"
+      reviewer: claude-2026-07-04
+    - rule: deepequal-assert
+      module: stdlib
+      package: encoding/json
+      file: encode_test.go
+      line: 1329
+      fingerprint: c83ee0544284f3cb
+      label: true-positive
+      reason: "reflect.DeepEqual directly gates the test's failure call"
+      reviewer: claude-2026-07-04
+    - rule: deepequal-assert
+      module: stdlib
+      package: encoding/pem
+      file: pem_test.go
+      line: 44
+      fingerprint: de0fc7fb50c78b37
+      label: true-positive
+      reason: "reflect.DeepEqual directly gates the test's failure call"
+      reviewer: claude-2026-07-04
+    - rule: deepequal-assert
+      module: stdlib
+      package: encoding/xml
+      file: read_test.go
+      line: 284
+      fingerprint: 0057e4e914a0dc59
+      label: true-positive
+      reason: "reflect.DeepEqual directly gates the test's failure call"
+      reviewer: claude-2026-07-04
+    - rule: deepequal-assert
+      module: stdlib
+      package: encoding/xml
+      file: xml_test.go
+      line: 478
+      fingerprint: b0d6571cf63ea676
+      label: true-positive
+      reason: "reflect.DeepEqual directly gates the test's failure call"
+      reviewer: claude-2026-07-04
+    - rule: deepequal-assert
+      module: stdlib
+      package: encoding/xml
+      file: xml_test.go
+      line: 723
+      fingerprint: 6abcc9776af3b621
+      label: true-positive
+      reason: "reflect.DeepEqual directly gates the test's failure call"
+      reviewer: claude-2026-07-04
+    - rule: deepequal-assert
+      module: stdlib
+      package: net
+      file: addrselect_test.go
+      line: 15
+      fingerprint: 6e7b7342d17db67a
+      label: true-positive
+      reason: "reflect.DeepEqual directly gates the test's failure call"
+      reviewer: claude-2026-07-04
+    - rule: deepequal-assert
+      module: stdlib
+      package: net
+      file: dnsclient_unix_test.go
+      line: 1446
+      fingerprint: cdb3299c1458dc5e
+      label: true-positive
+      reason: "reflect.DeepEqual directly gates the test's failure call"
+      reviewer: claude-2026-07-04
+    - rule: deepequal-assert
+      module: stdlib
+      package: net
+      file: dnsconfig_unix_test.go
+      line: 174
+      fingerprint: 1ab6703138dc7dba
+      label: true-positive
+      reason: "reflect.DeepEqual directly gates the test's failure call"
+      reviewer: claude-2026-07-04
+    - rule: deepequal-assert
+      module: stdlib
+      package: net
+      file: file_test.go
+      line: 232
+      fingerprint: 462f2f63ea02cb92
+      label: true-positive
+      reason: "reflect.DeepEqual directly gates the test's failure call"
+      reviewer: claude-2026-07-04
+    - rule: deepequal-assert
+      module: stdlib
+      package: net
+      file: ip_test.go
+      line: 137
+      fingerprint: 940394569ddac81b
+      label: true-positive
+      reason: "reflect.DeepEqual directly gates the test's failure call"
+      reviewer: claude-2026-07-04
+    - rule: deepequal-assert
+      module: stdlib
+      package: net
+      file: ip_test.go
+      line: 552
+      fingerprint: 903c23124820da04
+      label: true-positive
+      reason: "reflect.DeepEqual directly gates the test's failure call"
+      reviewer: claude-2026-07-04
+    - rule: deepequal-assert
+      module: stdlib
+      package: net
+      file: ipsock_test.go
+      line: 251
+      fingerprint: ecf63dbe1a7e716a
+      label: true-positive
+      reason: "reflect.DeepEqual directly gates the test's failure call"
+      reviewer: claude-2026-07-04
+    - rule: deepequal-assert
+      module: stdlib
+      package: net
+      file: nss_test.go
+      line: 36
+      fingerprint: 920b11f6d01481fe
+      label: true-positive
+      reason: "reflect.DeepEqual directly gates the test's failure call"
+      reviewer: claude-2026-07-04
+    - rule: deepequal-assert
+      module: stdlib
+      package: net
+      file: unixsock_test.go
+      line: 243
+      fingerprint: 87807bf57014a3ea
+      label: true-positive
+      reason: "reflect.DeepEqual directly gates the test's failure call"
+      reviewer: claude-2026-07-04
+    - rule: deepequal-assert
+      module: stdlib
+      package: net/http
+      file: cookie_test.go
+      line: 475
+      fingerprint: 4a3e0d35ff9d1fda
+      label: true-positive
+      reason: "reflect.DeepEqual directly gates the test's failure call"
+      reviewer: claude-2026-07-04
+    - rule: deepequal-assert
+      module: stdlib
+      package: net/http
+      file: readrequest_test.go
+      line: 421
+      fingerprint: 7658a05c092014ea
+      label: true-positive
+      reason: "reflect.DeepEqual directly gates the test's failure call"
+      reviewer: claude-2026-07-04
+    - rule: deepequal-assert
+      module: stdlib
+      package: net/http/httptest
+      file: httptest_test.go
+      line: 194
+      fingerprint: 08a86c702842cf7f
+      label: true-positive
+      reason: "reflect.DeepEqual directly gates the test's failure call"
+      reviewer: claude-2026-07-04
+    - rule: deepequal-assert
+      module: stdlib
+      package: net/http_test
+      file: request_test.go
+      line: 527
+      fingerprint: c1867dee84c7ca90
+      label: true-positive
+      reason: "reflect.DeepEqual directly gates the test's failure call"
+      reviewer: claude-2026-07-04
+    - rule: deepequal-assert
+      module: stdlib
+      package: net/http_test
+      file: transport_test.go
+      line: 1752
+      fingerprint: ea9d809dd5c1ff25
+      label: true-positive
+      reason: "reflect.DeepEqual directly gates the test's failure call"
+      reviewer: claude-2026-07-04
+    - rule: deepequal-assert
+      module: stdlib
+      package: net/rpc
+      file: server_test.go
+      line: 354
+      fingerprint: d6e1237d983fc8e4
+      label: true-positive
+      reason: "reflect.DeepEqual directly gates the test's failure call"
+      reviewer: claude-2026-07-04
+    - rule: deepequal-assert
+      module: stdlib
+      package: net/textproto
+      file: reader_test.go
+      line: 182
+      fingerprint: fe204f3a0d77164b
+      label: true-positive
+      reason: "reflect.DeepEqual directly gates the test's failure call"
+      reviewer: claude-2026-07-04
+    - rule: deepequal-assert
+      module: stdlib
+      package: strconv_test
+      file: atoc_test.go
+      line: 33
+      fingerprint: f88b0c524cb766e9
+      label: true-positive
+      reason: "reflect.DeepEqual directly gates the test's failure call"
+      reviewer: claude-2026-07-04
+    - rule: deepequal-assert
+      module: stdlib
+      package: strconv_test
+      file: atoi_test.go
+      line: 393
+      fingerprint: 76811c1d1372f8ca
+      label: true-positive
+      reason: "reflect.DeepEqual directly gates the test's failure call"
+      reviewer: claude-2026-07-04
+    - rule: deepequal-assert
+      module: stdlib
+      package: strconv_test
+      file: atoi_test.go
+      line: 449
+      fingerprint: ae556d3856537a7f
+      label: true-positive
+      reason: "reflect.DeepEqual directly gates the test's failure call"
+      reviewer: claude-2026-07-04
+    - rule: deepequal-assert
+      module: calibration-corpus
+      package: shop_test
+      file: deepequal_test.go
+      line: 12
+      fingerprint: 50c5f89c67f32bcf
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-04
+    - rule: helper-missing-marker
+      module: stdlib
+      package: encoding/base32
+      file: base32_test.go
+      line: 429
+      fingerprint: 1ee739496b33183d
+      label: true-positive
+      reason: "named helper can fail the test but never calls its handle's Helper()"
+      reviewer: claude-2026-07-04
+    - rule: helper-missing-marker
+      module: stdlib
+      package: encoding/gob
+      file: timing_test.go
+      line: 23
+      fingerprint: d75d2028ffee4c60
+      label: true-positive
+      reason: "named helper can fail the test but never calls its handle's Helper()"
+      reviewer: claude-2026-07-04
+    - rule: helper-missing-marker
+      module: stdlib
+      package: net
+      file: dnsclient_unix_test.go
+      line: 2405
+      fingerprint: 4c2232180b0dd155
+      label: true-positive
+      reason: "named helper can fail the test but never calls its handle's Helper()"
+      reviewer: claude-2026-07-04
+    - rule: helper-missing-marker
+      module: stdlib
+      package: net
+      file: tcpconn_keepalive_posix_test.go
+      line: 41
+      fingerprint: c7d578316de0a53c
+      label: true-positive
+      reason: "named helper can fail the test but never calls its handle's Helper()"
+      reviewer: claude-2026-07-04
+    - rule: helper-missing-marker
+      module: stdlib
+      package: net/http
+      file: transport_internal_test.go
+      line: 78
+      fingerprint: ea5b564052168e75
+      label: true-positive
+      reason: "named helper can fail the test but never calls its handle's Helper()"
+      reviewer: claude-2026-07-04
+    - rule: helper-missing-marker
+      module: stdlib
+      package: net/http/httptest
+      file: server_test.go
+      line: 181
+      fingerprint: 2d2e3ced76592d4e
+      label: true-positive
+      reason: "named helper can fail the test but never calls its handle's Helper()"
+      reviewer: claude-2026-07-04
+    - rule: helper-missing-marker
+      module: stdlib
+      package: net/http_test
+      file: client_test.go
+      line: 641
+      fingerprint: e2454acf68f2dd44
+      label: true-positive
+      reason: "named helper can fail the test but never calls its handle's Helper()"
+      reviewer: claude-2026-07-04
+    - rule: helper-missing-marker
+      module: stdlib
+      package: net/http_test
+      file: client_test.go
+      line: 988
+      fingerprint: 8f2b83390c7c4e3e
+      label: true-positive
+      reason: "named helper can fail the test but never calls its handle's Helper()"
+      reviewer: claude-2026-07-04
+    - rule: helper-missing-marker
+      module: stdlib
+      package: net/http_test
+      file: client_test.go
+      line: 1814
+      fingerprint: 25840189f0dffff4
+      label: true-positive
+      reason: "named helper can fail the test but never calls its handle's Helper()"
+      reviewer: claude-2026-07-04
+    - rule: helper-missing-marker
+      module: stdlib
+      package: net/http_test
+      file: clientserver_test.go
+      line: 426
+      fingerprint: 741cd0f95c4428da
+      label: true-positive
+      reason: "named helper can fail the test but never calls its handle's Helper()"
+      reviewer: claude-2026-07-04
+    - rule: helper-missing-marker
+      module: stdlib
+      package: net/http_test
+      file: clientserver_test.go
+      line: 1000
+      fingerprint: f390ab57f17a539e
+      label: true-positive
+      reason: "named helper can fail the test but never calls its handle's Helper()"
+      reviewer: claude-2026-07-04
+    - rule: helper-missing-marker
+      module: stdlib
+      package: net/http_test
+      file: clientserver_test.go
+      line: 1586
+      fingerprint: 0a97670a760e64e2
+      label: true-positive
+      reason: "named helper can fail the test but never calls its handle's Helper()"
+      reviewer: claude-2026-07-04
+    - rule: helper-missing-marker
+      module: stdlib
+      package: net/http_test
+      file: fs_test.go
+      line: 562
+      fingerprint: 607d897056cecab5
+      label: true-positive
+      reason: "named helper can fail the test but never calls its handle's Helper()"
+      reviewer: claude-2026-07-04
+    - rule: helper-missing-marker
+      module: stdlib
+      package: net/http_test
+      file: fs_test.go
+      line: 1257
+      fingerprint: 3f97e4ee53f5be7b
+      label: true-positive
+      reason: "named helper can fail the test but never calls its handle's Helper()"
+      reviewer: claude-2026-07-04
+    - rule: helper-missing-marker
+      module: stdlib
+      package: net/http_test
+      file: request_test.go
+      line: 1087
+      fingerprint: 0d43c98490cf7023
+      label: true-positive
+      reason: "named helper can fail the test but never calls its handle's Helper()"
+      reviewer: claude-2026-07-04
+    - rule: helper-missing-marker
+      module: stdlib
+      package: net/http_test
+      file: responsecontroller_test.go
+      line: 125
+      fingerprint: 452586a4c3b538ef
+      label: true-positive
+      reason: "named helper can fail the test but never calls its handle's Helper()"
+      reviewer: claude-2026-07-04
+    - rule: helper-missing-marker
+      module: stdlib
+      package: net/http_test
+      file: serve_test.go
+      line: 787
+      fingerprint: f6cf56941b86e6be
+      label: true-positive
+      reason: "named helper can fail the test but never calls its handle's Helper()"
+      reviewer: claude-2026-07-04
+    - rule: helper-missing-marker
+      module: stdlib
+      package: net/http_test
+      file: serve_test.go
+      line: 1295
+      fingerprint: 005266eb1bc70aa7
+      label: true-positive
+      reason: "named helper can fail the test but never calls its handle's Helper()"
+      reviewer: claude-2026-07-04
+    - rule: helper-missing-marker
+      module: stdlib
+      package: net/http_test
+      file: serve_test.go
+      line: 1981
+      fingerprint: e9b4124887f69a0c
+      label: true-positive
+      reason: "named helper can fail the test but never calls its handle's Helper()"
+      reviewer: claude-2026-07-04
+    - rule: helper-missing-marker
+      module: stdlib
+      package: net/http_test
+      file: serve_test.go
+      line: 3073
+      fingerprint: e0130338c1808d55
+      label: true-positive
+      reason: "named helper can fail the test but never calls its handle's Helper()"
+      reviewer: claude-2026-07-04
+    - rule: helper-missing-marker
+      module: stdlib
+      package: net/http_test
+      file: serve_test.go
+      line: 3608
+      fingerprint: ccb4a90af714d1db
+      label: true-positive
+      reason: "named helper can fail the test but never calls its handle's Helper()"
+      reviewer: claude-2026-07-04
+    - rule: helper-missing-marker
+      module: stdlib
+      package: net/http_test
+      file: serve_test.go
+      line: 4672
+      fingerprint: 43d6cf171a92c9e5
+      label: true-positive
+      reason: "named helper can fail the test but never calls its handle's Helper()"
+      reviewer: claude-2026-07-04
+    - rule: helper-missing-marker
+      module: stdlib
+      package: net/http_test
+      file: serve_test.go
+      line: 5623
+      fingerprint: bfa6cb74dd3ce24d
+      label: true-positive
+      reason: "named helper can fail the test but never calls its handle's Helper()"
+      reviewer: claude-2026-07-04
+    - rule: helper-missing-marker
+      module: stdlib
+      package: net/http_test
+      file: serve_test.go
+      line: 6152
+      fingerprint: 8adbbd6021c15309
+      label: true-positive
+      reason: "named helper can fail the test but never calls its handle's Helper()"
+      reviewer: claude-2026-07-04
+    - rule: helper-missing-marker
+      module: stdlib
+      package: net/http_test
+      file: serve_test.go
+      line: 6990
+      fingerprint: 0ea0a15333ddeb08
+      label: true-positive
+      reason: "named helper can fail the test but never calls its handle's Helper()"
+      reviewer: claude-2026-07-04
+    - rule: helper-missing-marker
+      module: stdlib
+      package: net/http_test
+      file: sniff_test.go
+      line: 170
+      fingerprint: b5f66fa7f41cfc71
+      label: true-positive
+      reason: "named helper can fail the test but never calls its handle's Helper()"
+      reviewer: claude-2026-07-04
+    - rule: helper-missing-marker
+      module: stdlib
+      package: net/http_test
+      file: transport_test.go
+      line: 480
+      fingerprint: 2f7aea84b6ad8883
+      label: true-positive
+      reason: "named helper can fail the test but never calls its handle's Helper()"
+      reviewer: claude-2026-07-04
+    - rule: helper-missing-marker
+      module: stdlib
+      package: net/http_test
+      file: transport_test.go
+      line: 1207
+      fingerprint: 5aefeb1dad4eb532
+      label: true-positive
+      reason: "named helper can fail the test but never calls its handle's Helper()"
+      reviewer: claude-2026-07-04
+    - rule: helper-missing-marker
+      module: stdlib
+      package: net/http_test
+      file: transport_test.go
+      line: 2246
+      fingerprint: 09c3a17b6a5359c3
+      label: true-positive
+      reason: "named helper can fail the test but never calls its handle's Helper()"
+      reviewer: claude-2026-07-04
+    - rule: helper-missing-marker
+      module: stdlib
+      package: net/http_test
+      file: transport_test.go
+      line: 2698
+      fingerprint: 985098e72cc52e98
+      label: true-positive
+      reason: "named helper can fail the test but never calls its handle's Helper()"
+      reviewer: claude-2026-07-04
+    - rule: helper-missing-marker
+      module: stdlib
+      package: net/http_test
+      file: transport_test.go
+      line: 3474
+      fingerprint: 613c430d8e3cbaa5
+      label: true-positive
+      reason: "named helper can fail the test but never calls its handle's Helper()"
+      reviewer: claude-2026-07-04
+    - rule: helper-missing-marker
+      module: stdlib
+      package: net/http_test
+      file: transport_test.go
+      line: 4308
+      fingerprint: c154793bdf421233
+      label: true-positive
+      reason: "named helper can fail the test but never calls its handle's Helper()"
+      reviewer: claude-2026-07-04
+    - rule: helper-missing-marker
+      module: stdlib
+      package: net/http_test
+      file: transport_test.go
+      line: 4983
+      fingerprint: cdae6b6160d180ad
+      label: true-positive
+      reason: "named helper can fail the test but never calls its handle's Helper()"
+      reviewer: claude-2026-07-04
+    - rule: helper-missing-marker
+      module: stdlib
+      package: net/http_test
+      file: transport_test.go
+      line: 5835
+      fingerprint: 6c10137a93f4551f
+      label: true-positive
+      reason: "named helper can fail the test but never calls its handle's Helper()"
+      reviewer: claude-2026-07-04
+    - rule: helper-missing-marker
+      module: stdlib
+      package: net/http_test
+      file: transport_test.go
+      line: 6814
+      fingerprint: 3b1ab44d8a55a389
+      label: true-positive
+      reason: "named helper can fail the test but never calls its handle's Helper()"
+      reviewer: claude-2026-07-04
+    - rule: helper-missing-marker
+      module: stdlib
+      package: net/netip_test
+      file: fuzz_test.go
+      line: 278
+      fingerprint: 002b3c7b085aae54
+      label: true-positive
+      reason: "named helper can fail the test but never calls its handle's Helper()"
+      reviewer: claude-2026-07-04
+    - rule: helper-missing-marker
+      module: stdlib
+      package: net/smtp
+      file: smtp_test.go
+      line: 1048
+      fingerprint: 6cd45f2415347e73
+      label: true-positive
+      reason: "named helper can fail the test but never calls its handle's Helper()"
+      reviewer: claude-2026-07-04
+    - rule: helper-missing-marker
+      module: stdlib
+      package: time
+      file: abs_test.go
+      line: 83
+      fingerprint: d54201c108880538
+      label: true-positive
+      reason: "named helper can fail the test but never calls its handle's Helper()"
+      reviewer: claude-2026-07-04
+    - rule: helper-missing-marker
+      module: calibration-corpus
+      package: shop_test
+      file: helper_missing_marker_test.go
+      line: 14
+      fingerprint: a44ee8cbfb3ddbfc
+      label: true-positive
+      reason: deliberate calibration-corpus violation
+      reviewer: claude-2026-07-04
+    - rule: error-string-compare
+      module: stdlib
+      package: net
+      file: dnsclient_unix_test.go
+      line: 842
+      fingerprint: dd447629ff1fe609
+      label: true-positive
+      reason: "raw string error field (DNSError.Err) compared against a package-level sentinel's Error() string"
+      reviewer: claude-2026-07-04
+    - rule: error-string-compare
+      module: stdlib
+      package: net
+      file: dnsclient_unix_test.go
+      line: 1668
+      fingerprint: 1a1fed989ad4714f
+      label: true-positive
+      reason: "raw string error field (DNSError.Err) compared against a package-level sentinel's Error() string"
+      reviewer: claude-2026-07-04
+    - rule: error-string-compare
+      module: stdlib
+      package: net
+      file: dnsclient_unix_test.go
+      line: 2858
+      fingerprint: 6e5444168a06df64
+      label: true-positive
+      reason: "raw string error field (DNSError.Err) compared against a package-level sentinel's Error() string"
+      reviewer: claude-2026-07-04
+    - rule: error-string-compare
+      module: stdlib
+      package: net
+      file: lookup_test.go
+      line: 935
+      fingerprint: e4db297ba6853337
+      label: true-positive
+      reason: "raw string error field (DNSError.Err) compared against a package-level sentinel's Error() string"
+      reviewer: claude-2026-07-04

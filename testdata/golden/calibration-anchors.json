@@ -1,0 +1,77 @@
+{
+  "anchors": {
+    "coupling": {
+      "a": 1.714286,
+      "b": -76.428571
+    },
+    "fragility": {
+      "a": 1,
+      "b": 0
+    },
+    "legibility": {
+      "a": 1.8,
+      "b": -85
+    },
+    "determinism": {
+      "a": 2.5,
+      "b": -155
+    },
+    "pyramid": {
+      "a": 1,
+      "b": 0
+    }
+  },
+  "sweeps": [
+    {
+      "corpus": "bad",
+      "raw": {
+        "coupling": 65,
+        "fragility": 84,
+        "legibility": 75,
+        "determinism": 76,
+        "pyramid": 76
+      },
+      "published": {
+        "coupling": 35,
+        "fragility": 84,
+        "legibility": 50,
+        "determinism": 35,
+        "pyramid": 76
+      }
+    },
+    {
+      "corpus": "clean",
+      "raw": {
+        "coupling": 100,
+        "fragility": null,
+        "legibility": 100,
+        "determinism": 100,
+        "pyramid": 100
+      },
+      "published": {
+        "coupling": 95,
+        "fragility": null,
+        "legibility": 95,
+        "determinism": 95,
+        "pyramid": 100
+      }
+    },
+    {
+      "corpus": "stdlib",
+      "raw": {
+        "coupling": 98,
+        "fragility": 62,
+        "legibility": 75,
+        "determinism": 77,
+        "pyramid": 67
+      },
+      "published": {
+        "coupling": 92,
+        "fragility": 62,
+        "legibility": 50,
+        "determinism": 38,
+        "pyramid": 67
+      }
+    }
+  ]
+}

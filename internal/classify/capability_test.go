@@ -10,7 +10,7 @@ import (
 
 func TestCapability(t *testing.T) {
 	dir := analysistest.TestData()
-	analysistest.Run(t, dir, classify.Capability, "capdb", "sleepdep", "capsleep", "captmp")
+	analysistest.Run(t, dir, classify.Capability, "capdb", "sleepdep", "capsleep", "captmp", "caploopback")
 }
 
 func TestParseCapabilityOverrides(t *testing.T) {

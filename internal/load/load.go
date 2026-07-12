@@ -12,7 +12,7 @@ import (
 
 // Corpus is the normalized result of loading a module.
 type Corpus struct {
-	Dir  string             // root of the analyzed module
+	Dir  string              // root of the analyzed module
 	Pkgs []*packages.Package // sorted by ID, deduplicated
 }
 
@@ -38,10 +38,22 @@ const loadMode = packages.NeedName |
 // test syntax), and drop the bare foo when a bracketed variant of the same
 // PkgPath exists.
 func Load(dir string, patterns ...string) (*Corpus, error) {
+	return LoadWithTags(dir, "", patterns...)
+}
+
+// LoadWithTags is Load with an explicit build-tag constraint. buildTags is the
+// value of `go build -tags` (comma- or space-separated, e.g. "unit,integration").
+// When empty it behaves exactly like Load. It exists because projects routinely
+// guard whole test suites behind a tag (`//go:build unit`); without matching that
+// tag go/packages excludes those _test.go files and the analysis sees no tests.
+func LoadWithTags(dir, buildTags string, patterns ...string) (*Corpus, error) {
 	cfg := &packages.Config{
 		Mode:  loadMode,
 		Tests: true,
 		Dir:   dir,
+	}
+	if strings.TrimSpace(buildTags) != "" {
+		cfg.BuildFlags = []string{"-tags=" + buildTags}
 	}
 	pkgs, err := packages.Load(cfg, patterns...)
 	if err != nil {

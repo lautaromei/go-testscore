@@ -59,13 +59,44 @@ type TestFunc struct {
 	Size     string      `json:"size"`     // small | medium | large, from caps
 	Scope    string      `json:"scope"`    // narrow | medium | broad, from fixture composition
 	CondSkip bool        `json:"condSkip"` // test may be skipped conditionally (phantom coverage)
+	SkipKind string      `json:"skipKind"` // "" | short | platform | infra: worst class of conditional skip
 	SUTCalls []SUTCall   `json:"sutCalls"` // sorted by Line, then Func
 	Asserts  []Assert    `json:"asserts"`  // sorted by Line, then Origin
 	Doubles  []DoubleUse `json:"doubles"`  // distinct double types, sorted by Pkg, Type
+	// DeepEqualLines records each direct call to reflect.DeepEqual in the
+	// test's own scope (not transitively through a helper), sorted ascending.
+	// A comparison by full structural equality is brittle to unrelated
+	// representation changes (an added field, a reordered slice); cmp.Diff or
+	// a targeted field comparison degrades more gracefully.
+	DeepEqualLines []int `json:"deepEqualLines"`
+
+	// MockExpectations counts interaction expectations set up on a module double:
+	// a call rooted on an IsDouble value whose result is immediately chained
+	// (mock.EXPECT().Foo(), mock.On("Foo").Return(...)). Counting the chain root
+	// separates expectation SETUP (builder pattern) from mock INVOCATION
+	// (c := mock.Foo(), not chained), and keys on the structural IsDouble Fact
+	// rather than any framework name, so gomock, testify/mock and any hand-rolled
+	// builder-style double all count alike. It feeds the mock-usage dimension.
+	MockExpectations int `json:"mockExpectations"`
+
+	// MockLogicBlocks counts expectation closures that carry real logic rather
+	// than a canned value: a func literal inside a mock chain (.Do, .DoAndReturn,
+	// .Return(func...)) whose body branches, loops, or runs several statements.
+	// This is the graver smell — a mock that reimplements production behavior
+	// (casts, mutates its out-param, computes a result) duplicates the code under
+	// test and rots with it — as opposed to a plain mock.EXPECT().Get().Return(v),
+	// which just stubs. The mock-usage dimension weights these far above plain
+	// expectations. A subset of MockExpectations by construction.
+	MockLogicBlocks int `json:"mockLogicBlocks"`
 
 	// Pos is the token position of the test or subtest, used by detectors to
 	// report diagnostics. It is process-local and never serialized.
 	Pos token.Pos `json:"-"`
+
+	// MockLogicPos holds the token position of each logic-bearing mock closure
+	// (len == MockLogicBlocks), so the mock-logic detector can report one
+	// diagnostic per block at its real location. Process-local, never serialized.
+	MockLogicPos []token.Pos `json:"-"`
 }
 
 // SUTCall records a call whose callee belongs to the system under test.
@@ -94,6 +125,15 @@ type DoubleUse struct {
 	Type string `json:"type"` // double type name
 	Spy  bool   `json:"spy"`
 }
+
+// Conditional-skip classes, ordered benign to suspect. A short or platform
+// guard is a declared suite profile; an infra skip silently drops coverage when
+// infrastructure is absent.
+const (
+	SkipShort    = "short"
+	SkipPlatform = "platform"
+	SkipInfra    = "infra"
+)
 
 // Assert origin values.
 const (

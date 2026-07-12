@@ -53,6 +53,12 @@ func runP2(pass *analysis.Pass) (any, error) {
 // CondSkip, because a test that conditionally skips without its infra is genuinely
 // infra-dependent even when the capability of an opaque dependency like
 // testcontainers cannot be classified from source.)
+//
+// The undeclared-heavy direction only applies in packages that use the naming
+// convention at all: mixing marked and unmarked heavy tests is the
+// inconsistency the rule exists to catch. A package (like all of the stdlib)
+// that never marks intent has not adopted the convention, and its heavy tests
+// are not lying about anything.
 var P3 = &analysis.Analyzer{
 	Name:     "p3intent",
 	Doc:      "P3: a test's declared intent disagrees with its detected size",
@@ -65,10 +71,17 @@ func runP3(pass *analysis.Pass) (any, error) {
 	if pm == nil {
 		return nil, nil
 	}
+	usesConvention := false
+	for _, t := range pm.Tests {
+		if declaresIntegration(t) {
+			usesConvention = true
+			break
+		}
+	}
 	for _, t := range pm.Tests {
 		declared := declaresIntegration(t)
 		switch {
-		case t.Size != model.SizeSmall && !declared:
+		case t.Size != model.SizeSmall && !declared && usesConvention:
 			pass.Report(analysis.Diagnostic{
 				Pos:      t.Pos,
 				Category: P3Rule,
@@ -85,10 +98,11 @@ func runP3(pass *analysis.Pass) (any, error) {
 	return nil, nil
 }
 
-// P4 flags tests that may be skipped conditionally (e.g. when Docker is absent):
-// phantom coverage. A suite that reports green while a fraction of its tests never
-// ran does not protect what it appears to. The per-package skip rate is an
-// aggregate for the reporting layer; here each such test is flagged individually.
+// P4 flags tests that may be skipped when their infrastructure is absent (e.g.
+// no Docker): phantom coverage. A suite that reports green while a fraction of
+// its tests never ran does not protect what it appears to. Skips that declare a
+// suite profile — testing.Short() or a runtime.GOOS/GOARCH platform guard — are
+// intentional restrictions, not phantom coverage, and are not reported.
 var P4 = &analysis.Analyzer{
 	Name:     "p4phantomskip",
 	Doc:      "P4: a test may be skipped conditionally (phantom coverage)",
@@ -102,7 +116,7 @@ func runP4(pass *analysis.Pass) (any, error) {
 		return nil, nil
 	}
 	for _, t := range pm.Tests {
-		if t.CondSkip {
+		if t.SkipKind == model.SkipInfra {
 			pass.Report(analysis.Diagnostic{
 				Pos:      t.Pos,
 				Category: P4Rule,
@@ -114,15 +128,32 @@ func runP4(pass *analysis.Pass) (any, error) {
 }
 
 // declaresIntegration reports whether a test declares heavy intent through the Go
-// naming convention: an integration/e2e marker in its file base name or test name.
-// (Build tags would be another source; the corpus uses neither, and none appear in
-// the tested modules.)
+// naming convention: an integration/e2e marker in its test name, file base name,
+// or an enclosing e2e/ or integration/ directory. The directory form is the most
+// common layout for these suites (shiori keeps them under e2e/, owncast under
+// integration_test.go) and reads as a declaration just as an *_e2e_test.go file
+// does. (Build tags would be another source; none appear in the tested modules.)
+//
+// The base name is matched loosely (Contains) so foo_e2e_test.go and
+// integration_test.go count, but enclosing directory segments must match the
+// marker exactly: an "e2e"/"integration" directory declares intent, while a
+// feature package such as "integrations" does not.
 func declaresIntegration(t model.TestFunc) bool {
-	base := strings.ToLower(filepath.Base(t.File))
 	name := strings.ToLower(t.Name)
+	segs := strings.Split(strings.ToLower(filepath.ToSlash(t.File)), "/")
+	base := ""
+	if len(segs) > 0 {
+		base = segs[len(segs)-1]
+		segs = segs[:len(segs)-1]
+	}
 	for _, marker := range []string{"integration", "e2e"} {
-		if strings.Contains(base, marker) || strings.Contains(name, marker) {
+		if strings.Contains(name, marker) || strings.Contains(base, marker) {
 			return true
+		}
+		for _, seg := range segs {
+			if seg == marker {
+				return true
+			}
 		}
 	}
 	return false

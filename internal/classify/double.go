@@ -166,6 +166,9 @@ func addIface(t types.Type, seen map[*types.Interface]bool, out *[]*types.Interf
 	if !ok || iface.NumMethods() == 0 || seen[iface] {
 		return
 	}
+	if types.Identical(iface, errorIface) {
+		return // every error implements it; error values are not test doubles
+	}
 	seen[iface] = true
 	*out = append(*out, iface)
 }

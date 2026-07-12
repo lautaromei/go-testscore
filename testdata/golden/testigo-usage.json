@@ -1,14 +1,46 @@
 {
-  "toolVersion": "0.1.0",
+  "toolVersion": "0.2.0",
   "goVersion": "go1.25.0",
-  "configChecksum": "43b360230f9f4434bb3f7fbde404845b9b4d30e04b0ba15c4f9810a549b80c87",
+  "configChecksum": "338a82c1b40179796d0d60978982982ee72812fbc4c627543406c8c28c67f732",
   "scores": {
-    "coupling": 99.8,
-    "fragility": 99.7,
-    "legibility": 99,
-    "determinism": 99.7,
-    "pyramid": 99.4
+    "coupling": 95,
+    "fragility": 85,
+    "legibility": 91,
+    "determinism": 95,
+    "pyramid": 90
   },
+  "overall": 93,
+  "worstPackages": {
+    "coupling": {
+      "path": "github.com/lautaromei/testigo-usage/cmd/api/httpapi_test",
+      "score": 100
+    },
+    "fragility": {
+      "path": "github.com/lautaromei/testigo-usage/internal/auctions_test",
+      "score": 85
+    },
+    "legibility": {
+      "path": "github.com/lautaromei/testigo-usage/cmd/api/httpapi_test",
+      "score": 86
+    },
+    "determinism": {
+      "path": "github.com/lautaromei/testigo-usage/cmd/api/httpapi_test",
+      "score": 100
+    },
+    "pyramid": {
+      "path": "github.com/lautaromei/testigo-usage/cmd/api/httpapi_test",
+      "score": 79
+    }
+  },
+  "confidence": {
+    "level": "high",
+    "calibratedRules": 11,
+    "provisionalRules": 0,
+    "informationalRules": 0,
+    "reviewedFindings": 368
+  },
+  "mockUsage": null,
+  "mockLogicBlocks": 0,
   "findings": [
     {
       "rule": "phantom-skip",
@@ -17,66 +49,51 @@
       "file": "cmd/api/httpapi/auction_e2e_test.go",
       "line": 127,
       "testName": "TestE2E_AuctionBiddingLifecycle/\u003cdynamic\u003e",
+      "size": "large",
       "message": "test may be skipped when infrastructure is absent; it is phantom coverage in a suite that reports green without it",
       "fingerprint": "f5b442a9e609252b"
     },
     {
-      "rule": "sleep-in-test",
-      "severity": "high",
-      "pkgPath": "github.com/lautaromei/testigo-usage/cmd/api/httpapi_test",
-      "file": "cmd/api/httpapi/auction_e2e_test.go",
-      "line": 127,
-      "testName": "TestE2E_AuctionBiddingLifecycle/\u003cdynamic\u003e",
-      "message": "test reaches time.Sleep; wait on a condition or a fake clock instead of sleeping",
-      "fingerprint": "5ff3f82b242ce2c5"
-    },
-    {
       "rule": "assertion-helper",
-      "severity": "high",
+      "severity": "medium",
       "pkgPath": "github.com/lautaromei/testigo-usage/cmd/api/httpapi_test",
       "file": "cmd/api/httpapi/auction_e2e_test.go",
       "line": 178,
       "testName": "TestE2E_AuctionBiddingLifecycle/\u003cdynamic\u003e",
+      "size": "large",
       "message": "assertion helper fails the test outside a Test function; inline the check or return a value for the test to assert",
       "fingerprint": "1a0b4ca4705389bd"
     },
     {
       "rule": "assertion-helper",
-      "severity": "high",
+      "severity": "medium",
       "pkgPath": "github.com/lautaromei/testigo-usage/cmd/api/httpapi_test",
       "file": "cmd/api/httpapi/auction_e2e_test.go",
       "line": 195,
       "testName": "TestE2E_AuctionBiddingLifecycle/\u003cdynamic\u003e",
+      "size": "large",
       "message": "assertion helper fails the test outside a Test function; inline the check or return a value for the test to assert",
       "fingerprint": "3cae225a4726985b"
     },
     {
       "rule": "assertion-helper",
-      "severity": "high",
+      "severity": "medium",
       "pkgPath": "github.com/lautaromei/testigo-usage/cmd/api/httpapi_test",
       "file": "cmd/api/httpapi/auction_e2e_test.go",
       "line": 204,
       "testName": "TestE2E_AuctionBiddingLifecycle/\u003cdynamic\u003e",
+      "size": "large",
       "message": "assertion helper fails the test outside a Test function; inline the check or return a value for the test to assert",
       "fingerprint": "c0dde5b402425382"
     },
     {
-      "rule": "interaction-ratio",
-      "severity": "medium",
-      "pkgPath": "github.com/lautaromei/testigo-usage/cmd/api/httpapi_test",
-      "file": "cmd/api/httpapi/create_user_test.go",
-      "line": 17,
-      "testName": "TestServer_CreateUserRejectsTrailingJSONAfterValidObject",
-      "message": "test asserts interactions much more than state; prefer verifying the SUT's result over its calls to doubles",
-      "fingerprint": "90f3463391c7eaac"
-    },
-    {
       "rule": "phantom-skip",
-      "severity": "medium",
+      "severity": "high",
       "pkgPath": "github.com/lautaromei/testigo-usage/cmd/api/httpapi_test",
       "file": "cmd/api/httpapi/server_integration_test.go",
       "line": 29,
       "testName": "TestServer_CreateAuctionRejectsOverlap",
+      "size": "small",
       "message": "test may be skipped when infrastructure is absent; it is phantom coverage in a suite that reports green without it",
       "fingerprint": "6310c95268b6b8d2"
     },
@@ -85,30 +102,11 @@
       "severity": "medium",
       "pkgPath": "github.com/lautaromei/testigo-usage/cmd/api/httpapi_test",
       "file": "cmd/api/httpapi/server_integration_test.go",
-      "line": 65,
-      "testName": "TestServer_CreateAuctionRejectsOverlap",
-      "message": "assertion helper fails the test outside a Test function; inline the check or return a value for the test to assert",
-      "fingerprint": "3ca208b12d6cfef2"
-    },
-    {
-      "rule": "assertion-helper",
-      "severity": "medium",
-      "pkgPath": "github.com/lautaromei/testigo-usage/cmd/api/httpapi_test",
-      "file": "cmd/api/httpapi/server_integration_test.go",
       "line": 80,
       "testName": "TestServer_CreateAuctionRejectsOverlap",
+      "size": "small",
       "message": "assertion helper fails the test outside a Test function; inline the check or return a value for the test to assert",
       "fingerprint": "791a13d08ad87001"
-    },
-    {
-      "rule": "assertion-helper",
-      "severity": "medium",
-      "pkgPath": "github.com/lautaromei/testigo-usage/cmd/api/httpapi_test",
-      "file": "cmd/api/httpapi/server_integration_test.go",
-      "line": 133,
-      "testName": "TestServer_CreateAuctionRejectsOverlap",
-      "message": "assertion helper fails the test outside a Test function; inline the check or return a value for the test to assert",
-      "fingerprint": "c996de6369cf0669"
     },
     {
       "rule": "error-string-compare",
@@ -117,58 +115,31 @@
       "file": "internal/auctions/service_test.go",
       "line": 187,
       "testName": "TestService_PlaceBid_NotifierError/returns the notifier error after persisting the bid",
+      "size": "small",
       "message": "asserts on an error's string message; compare with errors.Is or a sentinel error instead",
       "fingerprint": "6475cac7afc9ac36"
     },
     {
       "rule": "phantom-skip",
-      "severity": "medium",
+      "severity": "high",
       "pkgPath": "github.com/lautaromei/testigo-usage/internal/storage/postgres_test",
       "file": "internal/storage/postgres/repositories_integration_test.go",
       "line": 127,
       "testName": "TestRepositories/auction repository rejects overlapping auctions",
+      "size": "small",
       "message": "test may be skipped when infrastructure is absent; it is phantom coverage in a suite that reports green without it",
       "fingerprint": "ac9a403a59f0a737"
     },
     {
       "rule": "phantom-skip",
-      "severity": "medium",
+      "severity": "high",
       "pkgPath": "github.com/lautaromei/testigo-usage/internal/storage/postgres_test",
       "file": "internal/storage/postgres/repositories_integration_test.go",
       "line": 140,
       "testName": "TestRepositories/bid repository treats only present idempotency keys as unique",
+      "size": "small",
       "message": "test may be skipped when infrastructure is absent; it is phantom coverage in a suite that reports green without it",
       "fingerprint": "ac9a403a59f0a737"
-    },
-    {
-      "rule": "assertion-helper",
-      "severity": "medium",
-      "pkgPath": "github.com/lautaromei/testigo-usage/internal/storage/postgres_test",
-      "file": "internal/storage/postgres/repositories_integration_test.go",
-      "line": 271,
-      "testName": "TestRepositories/bid repository treats only present idempotency keys as unique",
-      "message": "assertion helper fails the test outside a Test function; inline the check or return a value for the test to assert",
-      "fingerprint": "233b03cc3c87fa69"
-    },
-    {
-      "rule": "assertion-helper",
-      "severity": "medium",
-      "pkgPath": "github.com/lautaromei/testigo-usage/internal/storage/postgres_test",
-      "file": "internal/storage/postgres/repositories_integration_test.go",
-      "line": 288,
-      "testName": "TestRepositories/bid repository treats only present idempotency keys as unique",
-      "message": "assertion helper fails the test outside a Test function; inline the check or return a value for the test to assert",
-      "fingerprint": "26772ab11ff1d960"
-    },
-    {
-      "rule": "assertion-helper",
-      "severity": "medium",
-      "pkgPath": "github.com/lautaromei/testigo-usage/internal/storage/postgres_test",
-      "file": "internal/storage/postgres/repositories_integration_test.go",
-      "line": 294,
-      "testName": "TestRepositories/bid repository treats only present idempotency keys as unique",
-      "message": "assertion helper fails the test outside a Test function; inline the check or return a value for the test to assert",
-      "fingerprint": "0350760c701d4e8b"
     }
   ],
   "matrix": {

@@ -32,14 +32,23 @@ func runC1(pass *analysis.Pass) (any, error) {
 	}
 	for _, t := range pm.Tests {
 		doubleState, sutReturn := countOrigins(t)
-		if doubleState == 0 {
+		// A deferred mock expectation (gomock EXPECT(), testify On()) is an
+		// interaction assertion the framework verifies at teardown: it never
+		// surfaces as an explicit double-state assert in the body, so C1's
+		// origin-ratio was blind to it (an EXPECT()-heavy suite paid zero coupling
+		// cost — see 1748 authelia expectations yielding ~2 findings). Counting
+		// each verified expectation as interaction signal closes that gap; a test
+		// that still asserts the SUT's result in proportion (ratio <= threshold)
+		// stays clean, so mocking a boundary is not by itself penalised.
+		interaction := doubleState + t.MockExpectations
+		if interaction == 0 {
 			continue
 		}
 		denom := sutReturn
 		if denom < 1 {
 			denom = 1
 		}
-		if float64(doubleState)/float64(denom) > C1Threshold {
+		if float64(interaction)/float64(denom) > C1Threshold {
 			pass.Report(analysis.Diagnostic{
 				Pos:      t.Pos,
 				Category: C1Rule,

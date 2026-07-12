@@ -100,3 +100,33 @@ func moduleRoot(t *testing.T) string {
 		dir = parent
 	}
 }
+
+// TestMockExpectationCounting locks the classifier's mock-usage counting: a
+// plain builder-style expectation (canned closure) is one MockExpectation with
+// no logic block; an expectation whose closure branches/loops is also a
+// MockLogicBlock. Both key on the module double (spyStore implements svc.Store)
+// and the On(...)-chain shape, without naming any framework.
+func TestMockExpectationCounting(t *testing.T) {
+	root := moduleRoot(t)
+	dir := filepath.Join(root, "internal", "driver", "testdata", "mockfix")
+	corpus, err := load.Load(dir, "./...")
+	if err != nil {
+		t.Fatalf("load fixture: %v", err)
+	}
+	tm, _, err := driver.BuildTestModel(corpus)
+	if err != nil {
+		t.Fatalf("build test model: %v", err)
+	}
+	got := map[string][2]int{}
+	for _, pkg := range tm.Packages {
+		for _, tf := range pkg.Tests {
+			got[tf.Name] = [2]int{tf.MockExpectations, tf.MockLogicBlocks}
+		}
+	}
+	if e := got["TestPlainStub"]; e != [2]int{1, 0} {
+		t.Errorf("TestPlainStub: expectations/logic = %v, want [1 0]", e)
+	}
+	if e := got["TestLogicMock"]; e != [2]int{1, 1} {
+		t.Errorf("TestLogicMock: expectations/logic = %v, want [1 1]", e)
+	}
+}

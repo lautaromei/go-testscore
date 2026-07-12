@@ -1,7 +1,6 @@
 package driver
 
 import (
-	"go/types"
 	"path/filepath"
 	"sort"
 
@@ -32,15 +31,6 @@ func Analyze(corpus *load.Corpus, analyzers ...*analysis.Analyzer) (*model.TestM
 	}
 	classify.Overrides = overrides
 	classify.ConsumedInterfaces = BuildConsumedInterfaces(corpus.Pkgs)
-
-	// A first assertsink pass identifies the assertion packages, so the testmodel
-	// pass can treat their incidental I/O as infrastructure rather than a test
-	// capability. Re-running assertsink is cheap; the costly package load is shared.
-	pre, err := Run(corpus.Pkgs, classify.AssertSink)
-	if err != nil {
-		return nil, nil, err
-	}
-	classify.AssertionPackages = assertionPackages(pre)
 
 	if len(analyzers) == 0 {
 		analyzers = []*analysis.Analyzer{classify.TestModel}
@@ -98,18 +88,6 @@ func computeMatrix(pkgs []model.PkgModel) model.Matrix {
 		}
 	}
 	return m
-}
-
-// assertionPackages returns the set of packages whose assertsink result is
-// non-empty: those that define at least one function that can fail a test.
-func assertionPackages(res *Results) map[*types.Package]bool {
-	out := map[*types.Package]bool{}
-	for p, m := range res.ResultOf {
-		if r, ok := m[classify.AssertSink].(map[*types.Func]bool); ok && len(r) > 0 {
-			out[p.Types] = true
-		}
-	}
-	return out
 }
 
 func relFile(root, file string) string {

@@ -12,7 +12,7 @@ import (
 )
 
 // All is the stable detector set used by the CLI.
-var All = []*analysis.Analyzer{F1, D1, L4, C1, P2, P3, P4}
+var All = []*analysis.Analyzer{F1, F3, D1, L4, L5, L8, C1, Cml, P2, P3, P4}
 
 // pkgModel returns the TestModel for the analyzed package, or nil when the
 // package is not a test package.

@@ -112,8 +112,56 @@ func (tc *tmContext) isServeHTTPCall(call *ast.CallExpr) bool {
 // skipMethods are the testing.TB methods that skip a test.
 var skipMethods = map[string]bool{"Skip": true, "Skipf": true, "SkipNow": true}
 
-// isTBSkipCall reports whether call is a testing.TB Skip method (t.Skip*).
-func (tc *tmContext) isTBSkipCall(call *ast.CallExpr) bool {
+// skipKindRank orders skip classes from benign to suspect so a test with mixed
+// guards reports its worst one.
+var skipKindRank = map[string]int{"": 0, model.SkipShort: 1, model.SkipPlatform: 2, model.SkipInfra: 3}
+
+func worstSkipKind(a, b string) string {
+	if skipKindRank[b] > skipKindRank[a] {
+		return b
+	}
+	return a
+}
+
+// profileSkipKind maps a sink profile's conditional-skip bits to the worst skip
+// class. An unconditional skip path (SkipAlways) is deliberately excluded: with
+// no guard at the call site it disables the test rather than skipping it
+// conditionally, and with a guard the call site's condition decides the class
+// (see ifSkipKind).
+func profileSkipKind(p SinkProfile) string {
+	switch {
+	case p.SkipInfra:
+		return model.SkipInfra
+	case p.SkipPlat:
+		return model.SkipPlatform
+	case p.SkipShort:
+		return model.SkipShort
+	default:
+		return ""
+	}
+}
+
+// condSkipKind classifies the condition guarding a skip: a testing.Short()
+// probe is a declared suite profile, a runtime.GOOS/GOARCH check is a platform
+// restriction, anything else is treated as an infrastructure probe.
+func (tc *tmContext) condSkipKind(cond ast.Expr) string {
+	short, plat := condEnvKind(tc.pass.TypesInfo, cond)
+	switch {
+	case short:
+		return model.SkipShort
+	case plat:
+		return model.SkipPlatform
+	default:
+		return model.SkipInfra
+	}
+}
+
+// isTestSkipCall reports whether call skips the test itself: a Skip method on a
+// *testing.T or testing.TB handle. Skips on a *testing.B or *testing.F are the
+// domain of closures handed to testing.Benchmark or fuzz targets — aborting
+// those does not skip the enclosing test (the testing package's own tests
+// exercise exactly that), so they never count as the test's conditional skip.
+func (tc *tmContext) isTestSkipCall(call *ast.CallExpr) bool {
 	sel, ok := unparen(call.Fun).(*ast.SelectorExpr)
 	if !ok {
 		return false
@@ -126,97 +174,58 @@ func (tc *tmContext) isTBSkipCall(call *ast.CallExpr) bool {
 	if !ok || !skipMethods[m.Name()] {
 		return false
 	}
-	return isTestingHandleType(seln.Recv())
-}
-
-// isSkipNamedCall reports whether call invokes a free function named Skip* that
-// takes a testing handle — a conditional-skip helper such as
-// SkipIfProviderIsNotHealthy(t). Direct t.Skip methods are excluded here (they are
-// handled only when guarded by a condition, via ifGuardsSkip) so that an
-// unconditional t.Skip that disables a test is not counted as a conditional skip.
-func (tc *tmContext) isSkipNamedCall(call *ast.CallExpr) bool {
-	fn := calleeFunc(tc.pass.TypesInfo, call)
-	if fn == nil || !strings.HasPrefix(fn.Name(), "Skip") {
+	t := seln.Recv()
+	if p, ok := t.(*types.Pointer); ok {
+		t = p.Elem()
+	}
+	named, ok := t.(*types.Named)
+	if !ok {
 		return false
 	}
-	if sig, ok := fn.Type().(*types.Signature); ok && sig.Recv() != nil {
-		return false // a method (e.g. t.Skip); handled by ifGuardsSkip instead
-	}
-	for _, arg := range call.Args {
-		if t := tc.pass.TypesInfo.TypeOf(arg); t != nil && isTestingHandleType(t) {
-			return true
-		}
-	}
-	return false
-}
-
-// funcCanSkip reports whether a local (same-package) function transitively skips
-// the test: its body guards a testing.TB Skip with a condition, calls a Skip*
-// helper, or calls another local function that can skip. This follows the skip
-// through the setup helpers a test calls (e.g. newPostgresHarness ->
-// newPostgresPool -> SkipIfProviderIsNotHealthy) without a whole new classifier.
-func (tc *tmContext) funcCanSkip(fn *types.Func, inProgress map[*types.Func]bool) bool {
-	decl, ok := tc.localFuncs[fn]
-	if !ok || decl.Body == nil {
+	obj := named.Obj()
+	if obj.Pkg() == nil || obj.Pkg().Path() != "testing" {
 		return false
 	}
-	if v, done := tc.skipCache[fn]; done {
-		return v
-	}
-	if inProgress[fn] {
-		return false // recursion guard
-	}
-	inProgress[fn] = true
-
-	found := false
-	ast.Inspect(decl.Body, func(n ast.Node) bool {
-		if found {
-			return false
-		}
-		switch x := n.(type) {
-		case *ast.IfStmt:
-			if tc.ifGuardsSkip(x) {
-				found = true
-				return false
-			}
-		case *ast.CallExpr:
-			if tc.isSkipNamedCall(x) {
-				found = true
-				return false
-			}
-			if callee := calleeFunc(tc.pass.TypesInfo, x); callee != nil && tc.funcCanSkip(callee, inProgress) {
-				found = true
-				return false
-			}
-		}
-		return true
-	})
-
-	delete(inProgress, fn)
-	tc.skipCache[fn] = found
-	return found
+	return obj.Name() == "T" || obj.Name() == "TB"
 }
 
-// ifGuardsSkip reports whether the if statement conditionally skips the test:
-// its then/else branch contains a testing.TB Skip call.
-func (tc *tmContext) ifGuardsSkip(ifs *ast.IfStmt) bool {
-	found := false
-	inspect := func(n ast.Node) {
+// ifSkipKind classifies the conditional skip guarded by this if, if any: a
+// direct testing.TB Skip call, or a call to a helper that skips unconditionally
+// (the guard makes it conditional). Only skips whose nearest enclosing if is
+// this one are counted — nested ifs classify themselves when the region walk
+// visits them — and sibling subtest closures are excluded like everywhere else.
+func (tc *tmContext) ifSkipKind(ifs *ast.IfStmt, targetLit *ast.FuncLit, litSet map[*ast.FuncLit]bool) string {
+	kind := ""
+	scan := func(n ast.Node) {
 		if n == nil {
 			return
 		}
 		ast.Inspect(n, func(m ast.Node) bool {
-			if found {
-				return false
-			}
-			if c, ok := m.(*ast.CallExpr); ok && tc.isTBSkipCall(c) {
-				found = true
-				return false
+			switch y := m.(type) {
+			case *ast.IfStmt:
+				return false // nested if: its own visit classifies its skips
+			case *ast.FuncLit:
+				if litSet[y] && y != targetLit {
+					return false
+				}
+			case *ast.CallExpr:
+				direct := tc.isTestSkipCall(y)
+				always := false
+				if !direct {
+					if callee := calleeFunc(tc.pass.TypesInfo, y); callee != nil {
+						if p, ok := tc.sinkProfile(callee); ok {
+							always = p.SkipAlways
+						}
+					}
+				}
+				if direct || always {
+					kind = worstSkipKind(kind, tc.condSkipKind(ifs.Cond))
+				}
 			}
 			return true
 		})
 	}
-	inspect(ifs.Body)
-	inspect(ifs.Else)
-	return found
+	scan(ifs.Body)
+	scan(ifs.Else)
+	return kind
 }

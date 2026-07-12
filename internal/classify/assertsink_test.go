@@ -10,5 +10,5 @@ import (
 
 func TestAssertSink(t *testing.T) {
 	dir := analysistest.TestData()
-	analysistest.Run(t, dir, classify.AssertSink, "helper", "a")
+	analysistest.Run(t, dir, classify.AssertSink, "helper", "a", "duckhandle")
 }

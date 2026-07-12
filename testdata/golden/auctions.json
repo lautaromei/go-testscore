@@ -15,6 +15,7 @@
           "size": "small",
           "scope": "narrow",
           "condSkip": false,
+          "skipKind": "",
           "sutCalls": [
             {
               "line": 48,
@@ -40,7 +41,7 @@
             },
             {
               "line": 62,
-              "origin": "literal"
+              "origin": "sut-return"
             },
             {
               "line": 64,
@@ -53,7 +54,10 @@
               "type": "AuctionRepositoryDouble",
               "spy": false
             }
-          ]
+          ],
+          "deepEqualLines": [],
+          "mockExpectations": 0,
+          "mockLogicBlocks": 0
         },
         {
           "name": "TestAuctionRepositoryDouble_GetReturnsIndependentCopyOfPointerFields",
@@ -64,6 +68,7 @@
           "size": "small",
           "scope": "narrow",
           "condSkip": false,
+          "skipKind": "",
           "sutCalls": [
             {
               "line": 15,
@@ -110,7 +115,10 @@
               "type": "AuctionRepositoryDouble",
               "spy": false
             }
-          ]
+          ],
+          "deepEqualLines": [],
+          "mockExpectations": 0,
+          "mockLogicBlocks": 0
         },
         {
           "name": "TestWithWindow_UpdatesStatusForFutureWindow",
@@ -121,6 +129,7 @@
           "size": "small",
           "scope": "narrow",
           "condSkip": false,
+          "skipKind": "",
           "sutCalls": [
             {
               "line": 33,
@@ -130,18 +139,21 @@
           "asserts": [
             {
               "line": 36,
-              "origin": "literal"
+              "origin": "unknown"
             },
             {
               "line": 39,
-              "origin": "literal"
+              "origin": "unknown"
             },
             {
               "line": 42,
-              "origin": "literal"
+              "origin": "unknown"
             }
           ],
-          "doubles": []
+          "doubles": [],
+          "deepEqualLines": [],
+          "mockExpectations": 0,
+          "mockLogicBlocks": 0
         }
       ]
     },
@@ -159,6 +171,7 @@
           "size": "small",
           "scope": "narrow",
           "condSkip": false,
+          "skipKind": "",
           "sutCalls": [
             {
               "line": 19,
@@ -187,7 +200,10 @@
               "origin": "sut-return"
             }
           ],
-          "doubles": []
+          "doubles": [],
+          "deepEqualLines": [],
+          "mockExpectations": 0,
+          "mockLogicBlocks": 0
         },
         {
           "name": "TestNewAuction_RejectsInvalidWindow",
@@ -198,6 +214,7 @@
           "size": "small",
           "scope": "narrow",
           "condSkip": false,
+          "skipKind": "",
           "sutCalls": [
             {
               "line": 37,
@@ -214,7 +231,10 @@
               "origin": "sut-return"
             }
           ],
-          "doubles": []
+          "doubles": [],
+          "deepEqualLines": [],
+          "mockExpectations": 0,
+          "mockLogicBlocks": 0
         },
         {
           "name": "TestNewBid",
@@ -225,6 +245,7 @@
           "size": "small",
           "scope": "narrow",
           "condSkip": false,
+          "skipKind": "",
           "sutCalls": [
             {
               "line": 58,
@@ -261,7 +282,10 @@
               "origin": "sut-return"
             }
           ],
-          "doubles": []
+          "doubles": [],
+          "deepEqualLines": [],
+          "mockExpectations": 0,
+          "mockLogicBlocks": 0
         },
         {
           "name": "TestNewBid_RejectsInactiveAuction",
@@ -272,6 +296,7 @@
           "size": "small",
           "scope": "narrow",
           "condSkip": false,
+          "skipKind": "",
           "sutCalls": [
             {
               "line": 78,
@@ -288,17 +313,23 @@
               "origin": "sut-return"
             }
           ],
-          "doubles": []
+          "doubles": [],
+          "deepEqualLines": [],
+          "mockExpectations": 0,
+          "mockLogicBlocks": 0
         },
         {
           "name": "TestService_Close/closes unsold when the highest bid is below reserve",
           "file": "internal/auctions/service_test.go",
           "line": 247,
-          "setupLOC": 12,
-          "caps": [],
+          "setupLOC": 0,
+          "caps": [
+            "FS"
+          ],
           "size": "small",
           "scope": "narrow",
           "condSkip": false,
+          "skipKind": "",
           "sutCalls": [
             {
               "line": 245,
@@ -358,17 +389,23 @@
               "type": "RepositoryDouble",
               "spy": false
             }
-          ]
+          ],
+          "deepEqualLines": [],
+          "mockExpectations": 0,
+          "mockLogicBlocks": 0
         },
         {
           "name": "TestService_Create/does not allow overlapping auctions for the same product",
           "file": "internal/auctions/service_test.go",
           "line": 220,
-          "setupLOC": 10,
-          "caps": [],
+          "setupLOC": 0,
+          "caps": [
+            "FS"
+          ],
           "size": "small",
           "scope": "narrow",
           "condSkip": false,
+          "skipKind": "",
           "sutCalls": [
             {
               "line": 212,
@@ -424,17 +461,23 @@
               "type": "RepositoryDouble",
               "spy": false
             }
-          ]
+          ],
+          "deepEqualLines": [],
+          "mockExpectations": 0,
+          "mockLogicBlocks": 0
         },
         {
           "name": "TestService_PlaceBid_AcceptsFirstBid/accepts the first valid bid",
           "file": "internal/auctions/service_test.go",
           "line": 87,
-          "setupLOC": 6,
-          "caps": [],
+          "setupLOC": 0,
+          "caps": [
+            "FS"
+          ],
           "size": "small",
           "scope": "narrow",
           "condSkip": false,
+          "skipKind": "",
           "sutCalls": [
             {
               "line": 85,
@@ -490,17 +533,23 @@
               "type": "RepositoryDouble",
               "spy": false
             }
-          ]
+          ],
+          "deepEqualLines": [],
+          "mockExpectations": 0,
+          "mockLogicBlocks": 0
         },
         {
           "name": "TestService_PlaceBid_Idempotent/returns the existing bid without side effects",
           "file": "internal/auctions/service_test.go",
           "line": 142,
-          "setupLOC": 6,
-          "caps": [],
+          "setupLOC": 0,
+          "caps": [
+            "FS"
+          ],
           "size": "small",
           "scope": "narrow",
           "condSkip": false,
+          "skipKind": "",
           "sutCalls": [
             {
               "line": 140,
@@ -556,17 +605,23 @@
               "type": "RepositoryDouble",
               "spy": false
             }
-          ]
+          ],
+          "deepEqualLines": [],
+          "mockExpectations": 0,
+          "mockLogicBlocks": 0
         },
         {
           "name": "TestService_PlaceBid_NotifierError/returns the notifier error after persisting the bid",
           "file": "internal/auctions/service_test.go",
           "line": 184,
-          "setupLOC": 6,
-          "caps": [],
+          "setupLOC": 0,
+          "caps": [
+            "FS"
+          ],
           "size": "small",
           "scope": "narrow",
           "condSkip": false,
+          "skipKind": "",
           "sutCalls": [
             {
               "line": 182,
@@ -622,17 +677,23 @@
               "type": "RepositoryDouble",
               "spy": false
             }
-          ]
+          ],
+          "deepEqualLines": [],
+          "mockExpectations": 0,
+          "mockLogicBlocks": 0
         },
         {
           "name": "TestService_PlaceBid_NotifiesOutbid/notifies the previous highest bidder when outbid",
           "file": "internal/auctions/service_test.go",
           "line": 114,
-          "setupLOC": 6,
-          "caps": [],
+          "setupLOC": 0,
+          "caps": [
+            "FS"
+          ],
           "size": "small",
           "scope": "narrow",
           "condSkip": false,
+          "skipKind": "",
           "sutCalls": [
             {
               "line": 112,
@@ -688,17 +749,23 @@
               "type": "RepositoryDouble",
               "spy": false
             }
-          ]
+          ],
+          "deepEqualLines": [],
+          "mockExpectations": 0,
+          "mockLogicBlocks": 0
         },
         {
           "name": "TestService_PlaceBid_RejectsSeller/rejects bids from the product seller",
           "file": "internal/auctions/service_test.go",
           "line": 161,
-          "setupLOC": 6,
-          "caps": [],
+          "setupLOC": 0,
+          "caps": [
+            "FS"
+          ],
           "size": "small",
           "scope": "narrow",
           "condSkip": false,
+          "skipKind": "",
           "sutCalls": [
             {
               "line": 159,
@@ -754,7 +821,10 @@
               "type": "RepositoryDouble",
               "spy": false
             }
-          ]
+          ],
+          "deepEqualLines": [],
+          "mockExpectations": 0,
+          "mockLogicBlocks": 0
         }
       ]
     }

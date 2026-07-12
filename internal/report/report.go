@@ -8,7 +8,6 @@ import (
 	"go/ast"
 	"go/format"
 	"go/token"
-	"math"
 	"path/filepath"
 	"runtime"
 	"sort"
@@ -17,6 +16,7 @@ import (
 	"github.com/lautaromei/testscore/internal/load"
 	"github.com/lautaromei/testscore/internal/model"
 	"github.com/lautaromei/testscore/internal/score"
+	"golang.org/x/tools/go/packages"
 )
 
 func relFile(root, file string) string {
@@ -27,19 +27,32 @@ func relFile(root, file string) string {
 	return filepath.ToSlash(rel)
 }
 
-const ToolVersion = "0.1.0"
+const ToolVersion = "0.2.0"
 
 // Build converts raw analyzer diagnostics into the canonical public report.
 func Build(corpus *load.Corpus, tm *model.TestModel, results *driver.Results, cfg score.Config, checksum string) model.Report {
+	requested := make(map[*packages.Package]bool, len(corpus.Pkgs))
+	for _, p := range corpus.Pkgs {
+		requested[p] = true
+	}
 	findings := make([]model.Finding, 0, len(results.Diagnostics))
 	for _, d := range results.Diagnostics {
+		if !requested[d.Pkg] {
+			// The driver analyzes the whole transitive dependency closure (Facts
+			// must propagate through it), but a detector that reads a classifier
+			// result directly instead of going through TestModel's per-package
+			// Tests loop (as L8 does) has no built-in reason to skip a
+			// dependency's own code. A user never asked their dependencies —
+			// stdlib, vendored packages — to be scored.
+			continue
+		}
 		pos := d.Pkg.Fset.Position(d.Pos)
 		file := relFile(corpus.Dir, pos.Filename)
 		fnName, body := containingFunc(d.Pkg.Fset, d.Pkg.Syntax, d.Pos)
 		testName, size := containingTest(tm, d.Pkg.PkgPath, file, pos.Line)
 		findings = append(findings, model.Finding{
-			Rule: d.Category, Severity: cfg.SeverityFor(size), PkgPath: d.Pkg.PkgPath,
-			File: file, Line: pos.Line, TestName: testName, Message: d.Message,
+			Rule: d.Category, Severity: cfg.Rule(d.Category).Severity, PkgPath: d.Pkg.PkgPath,
+			File: file, Line: pos.Line, TestName: testName, Size: size, Message: d.Message,
 			Fingerprint: fingerprint(d.Category, file, fnName, body),
 		})
 	}
@@ -59,8 +72,23 @@ func Build(corpus *load.Corpus, tm *model.TestModel, results *driver.Results, cf
 		}
 		return a.Message < b.Message
 	})
+	scores, worst := score.ModuleScores(tm, findings, cfg)
+	scores = score.ApplyAnchors(scores, cfg.Anchors)
 	return model.Report{ToolVersion: ToolVersion, GoVersion: runtime.Version(), ConfigChecksum: checksum,
-		Scores: calculateScores(tm, findings, cfg), Findings: findings, Matrix: tm.Matrix}
+		Scores: scores, Overall: score.OverallScore(scores, cfg), WorstPackages: worst, Confidence: score.ConfidenceFor(cfg),
+		MockUsage: score.MockUsageScore(tm, cfg), MockLogicBlocks: mockLogicBlocks(tm), Findings: findings, Matrix: tm.Matrix}
+}
+
+// mockLogicBlocks sums the logic-bearing expectation closures across every test
+// in the module — the graver mock smell, reported next to the mock-usage score.
+func mockLogicBlocks(tm *model.TestModel) int {
+	total := 0
+	for _, pkg := range tm.Packages {
+		for _, t := range pkg.Tests {
+			total += t.MockLogicBlocks
+		}
+	}
+	return total
 }
 
 func JSON(r model.Report) ([]byte, error) {
@@ -69,35 +97,6 @@ func JSON(r model.Report) ([]byte, error) {
 		return nil, err
 	}
 	return append(b, '\n'), nil
-}
-
-func calculateScores(tm *model.TestModel, fs []model.Finding, cfg score.Config) model.Scores {
-	tests := 0
-	for _, p := range tm.Packages {
-		tests += len(p.Tests)
-	}
-	if tests == 0 {
-		tests = 1
-	}
-	vals := [5]float64{100, 100, 100, 100, 100}
-	for _, f := range fs {
-		i := 4
-		switch f.Rule {
-		case "interaction-ratio":
-			i = 0
-		case "error-string-compare":
-			i = 1
-		case "assertion-helper":
-			i = 2
-		case "sleep-in-test":
-			i = 3
-		}
-		vals[i] -= cfg.Weight(f.Rule) / float64(tests)
-	}
-	for i := range vals {
-		vals[i] = math.Max(0, math.Round(vals[i]*10)/10)
-	}
-	return model.Scores{Coupling: vals[0], Fragility: vals[1], Legibility: vals[2], Determinism: vals[3], Pyramid: vals[4]}
 }
 
 func fingerprint(rule, file, fn, body string) string {

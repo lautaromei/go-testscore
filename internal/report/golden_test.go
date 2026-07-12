@@ -18,6 +18,27 @@ func TestGoldenTestigoUsage(t *testing.T) {
 	if _, err := os.Stat(filepath.Join(corpusDir, "go.mod")); err != nil {
 		t.Skipf("corpus not present at %s", corpusDir)
 	}
+	goldenReport(t, corpusDir, filepath.Join(root, "testdata", "golden", "testigo-usage.json"))
+}
+
+// TestGoldenCalibrationCorpus pins the full report for the seeded-violation
+// corpus. The 14.3 acceptance ("bad corpus <= 75") holds for the multi-signal
+// categories (coupling, fragility, determinism, pyramid). legibility is a
+// documented exception: it is mono-rule (only assertion-helper, weight=4,
+// severity=low), so its per-package penalty cannot reach the cap with realistic
+// finding counts (~140 needed; the corpus has 2-5) and no choice of aggregation
+// exponent lowers the module below ~93. This is a structural ceiling of the
+// rule, not a calibration bug; it resolves in phase 15.1, which adds legibility
+// signal (oversized-setup, no-assert-test) so the category stops being
+// mono-rule. Forcing the number by hand-tuning weight/severity is explicitly
+// disallowed by the plan's non-goal (no fitting weights to desired scores).
+func TestGoldenCalibrationCorpus(t *testing.T) {
+	root := moduleRoot(t)
+	goldenReport(t, filepath.Join(root, "testdata", "calibration", "corpus"), filepath.Join(root, "testdata", "golden", "calibration-corpus.json"))
+}
+
+func goldenReport(t *testing.T, corpusDir, path string) {
+	t.Helper()
 	cfg, checksum, err := score.Load("")
 	if err != nil {
 		t.Fatal(err)
@@ -44,7 +65,6 @@ func TestGoldenTestigoUsage(t *testing.T) {
 			t.Fatalf("report differs on run %d", i+2)
 		}
 	}
-	path := filepath.Join(root, "testdata", "golden", "testigo-usage.json")
 	if os.Getenv("UPDATE_GOLDEN") == "1" {
 		if err := os.WriteFile(path, got, 0o644); err != nil {
 			t.Fatal(err)
@@ -56,7 +76,7 @@ func TestGoldenTestigoUsage(t *testing.T) {
 		t.Fatal(err)
 	}
 	if string(want) != string(got) {
-		t.Fatal("full report differs; regenerate with UPDATE_GOLDEN=1 go test ./internal/report -run TestGoldenTestigoUsage")
+		t.Fatalf("full report differs; regenerate with UPDATE_GOLDEN=1 go test ./internal/report (golden %s)", path)
 	}
 }
 
