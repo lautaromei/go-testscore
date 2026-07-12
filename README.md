@@ -13,45 +13,44 @@ are worth trusting.
 
 ---
 
-## The market leaderboard
+## Calibration sample, by company
 
-We ran `testscore` against **77 Go packages from 19 major engineering organizations**
- plus a set of Go standard-library packages as a reference band. The scale
-discriminates sharply: real-world results span from **94 down to 6**.
+We ran `testscore` against a small, non-representative external sample: **20 real
+engineering organizations** plus Go's standard library as a reference band, 76
+repos total.
 
-Each package gets an **overall** score and a breakdown across five categories.
-`–` means the category had no observable precondition in that package's tests
-(see [Absence is never rewarded](#absence-is-never-rewarded)).
+Each row is a **p-mean weighted overall** across that company's `n` evaluated
+repos, with a breakdown across five categories. `–` means the detector had no
+observable precondition in that company's sample (see
+[Absence is never rewarded](#absence-is-never-rewarded)).
 
-### Top of the leaderboard
+| # | Company | n | Overall | Coupling | Fragility | Legibility | Determinism | Pyramid |
+|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| 1 | Google | 5 | **92** | 95 | 76 | 84 | 95 | 90 |
+| 2 | Grafana | 3 | **92** | 95 | 86 | 79 | 95 | 92 |
+| 3 | Booking.com | 2 | **92** | 95 | 86 | 88 | 86 | 88 |
+| 4 | GitHub | 4 | **91** | 70 | 72 | 91 | 86 | 88 |
+| 5 | Amazon | 3 | **91** | 95 | 82 | 86 | 83 | 92 |
+| 6 | Cloudflare | 3 | **90** | 95 | 80 | 81 | 95 | 87 |
+| 7 | IBM | 3 | **86** | 86 | 76 | 81 | 80 | 90 |
+| 8 | Docker | 3 | **85** | 95 | 69 | 84 | 95 | 84 |
+| 9 | Meta | 3 | **85** | 81 | 75 | 86 | 88 | 95 |
+| 10 | Uber | 4 | **82** | 92 | 65 | 92 | 78 | 90 |
+| 11 | Netflix | 5 | **80** | 95 | 62 | 88 | 95 | 88 |
+| 12 | Prometheus | 3 | **79** | 88 | 78 | 70 | 95 | 90 |
+| 13 | Go stdlib | 5 | **77** | 95 | 63 | 63 | 60 | 83 |
+| 14 | Segment | 4 | **76** | 94 | 51 | 81 | 82 | 90 |
+| 15 | CoreOS | 5 | **74** | 95 | 78 | 79 | 55 | 85 |
+| 16 | HashiCorp | 4 | **74** | – | 72 | 86 | 95 | 90 |
+| 17 | Datadog | 3 | **72** | 95 | 73 | 81 | 50 | 72 |
+| 18 | Shopify | 3 | **71** | – | 70 | 73 | 95 | 82 |
+| 19 | Microsoft | 5 | **68** | 71 | 81 | 82 | 60 | 90 |
+| 20 | DigitalOcean | 3 | **54** | 70 | 58 | 75 | 75 | 81 |
+| 21 | Sourcegraph | 3 | **51** | – | – | 94 | 40 | 90 |
+| — | **Sample median** | | **80** | 95 | 74 | 82 | 86 | 90 |
 
-| Org | Package | Overall | Coupling | Fragility | Legibility | Determinism | Pyramid |
-|---|---|:---:|:---:|:---:|:---:|:---:|:---:|
-| Uber | `uber-go/ratelimit` | **94** | – | – | 95 | 95 | 90 |
-| Netflix | `Netflix/chaosmonkey` | **94** | 95 | – | 88 | 95 | 94 |
-| Microsoft | `microsoft/go-winio` | **94** | – | – | 95 | 95 | 90 |
-| Grafana | `grafana/pyroscope-go` | **94** | 95 | 86 | 95 | 95 | 94 |
-| Google | `google/go-cmp` | **94** | – | – | 93 | 95 | 90 |
-| GitHub | `cli/safeexec` | **94** | – | – | 91 | 95 | 90 |
-| GitHub | `cli/go-gh` | **93** | – | – | 91 | 88 | 89 |
-| Datadog | `DataDog/zstd` | **93** | 95 | 91 | 91 | 95 | 80 |
-| Shopify | `Shopify/ejson` | **92** | – | – | 84 | 95 | 90 |
-| Prometheus | `prometheus/procfs` | **92** | – | 84 | 90 | 95 | 90 |
-| Meta | `facebookincubator/nvdtools` | **92** | 95 | 82 | 93 | 88 | 95 |
-| IBM | `IBM/fp-go` | **92** | – | 85 | 91 | 95 | 90 |
-| Grafana | `grafana/regexp` | **92** | – | 94 | 79 | 95 | 90 |
-| Google | `grpc/grpc-go` | **92** | 95 | 91 | 75 | 93 | 90 |
-| Docker | `docker/go-units` | **92** | – | – | 84 | 95 | 90 |
-| CoreOS | `coreos/go-semver` | **92** | – | 82 | 93 | 95 | 90 |
-| Cloudflare | `cloudflare/circl` | **92** | 95 | 83 | 81 | 95 | 92 |
-| Amazon | `aws/aws-sdk-go-v2` | **92** | 95 | 84 | 90 | 83 | 93 |
-| Segment | `segmentio/ksuid` | **91** | – | – | 81 | 95 | 90 |
-| Microsoft | `microsoft/kiota-abstractions-go` | **91** | 95 | 81 | 90 | 80 | 92 |
-| Amazon | `aws/smithy-go` | **91** | 93 | 82 | 84 | 90 | 92 |
-| OSS | `shiori` | **91** | 95 | 82 | 88 | 78 | 89 |
-| OSS | `owncast` | **90** | 95 | – | 90 | 70 | 88 |
-
-> The full ranking of all 77 packages is in
+> Per-package detail for all 79 evaluated packages (71 company + 3 OSS projects +
+> 5 stdlib groups) is in
 > [`docs/benchmark-results.csv`](docs/benchmark-results.csv).
 
 ### Standard library as a reference band
@@ -203,12 +202,6 @@ the pyramid distribution drifts away from the configured targets.
 | `0` | analysis completed, no regressions vs. the baseline |
 | `1` | new findings, or the pyramid distribution got worse |
 | `2` | argument, configuration, loading, or analysis error |
-
----
-
-## Design docs
-
-- [`docs/`](docs/) — calibration results, the scoring-inflation audit, and the full benchmark data.
 
 ## License
 

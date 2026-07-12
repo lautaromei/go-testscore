@@ -18,6 +18,8 @@ company,Docker,docker/go-units,92,,,84,95,90,
 company,CoreOS,coreos/go-semver,92,,82,93,95,90,
 company,Cloudflare,cloudflare/circl,92,95,83,81,95,92,
 company,Amazon,aws/aws-sdk-go-v2,92,95,84,90,83,93,
+company,Booking.com,bookingcom/carbonapi,93,,91,88,88,92,
+company,Booking.com,bookingcom/shipper,91,95,82,88,83,84,
 oss-project,OSS,shiori,91,95,82,88,78,89,
 company,Segment,segmentio/ksuid,91,,,81,95,90,
 company,Microsoft,microsoft/kiota-abstractions-go,91,95,81,90,80,92,92
